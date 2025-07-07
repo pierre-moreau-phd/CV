@@ -16,13 +16,25 @@
     <nav class="navbar" data-aos="fade-down">
         <div class="container">
             <div class="nav-brand">Pierre Moreau</div>
-            <ul class="nav-menu">
+                        <ul class="nav-menu">
                 <li><a href="#home" class="nav-link">Home</a></li>
                 <li><a href="#about" class="nav-link">About</a></li>
                 <li><a href="#experience" class="nav-link">Experience</a></li>
                 <li><a href="#projects" class="nav-link">Projects</a></li>
                 <li><a href="#skills" class="nav-link">Skills</a></li>
                 <li><a href="#contact" class="nav-link">Contact</a></li>
+                <li class="language-switcher">
+                    <div class="lang-dropdown">
+                        <button class="lang-button" onclick="toggleLanguageDropdown()">
+                            <span class="lang-current">🇬🇧 EN</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="lang-dropdown-content" id="langDropdown">
+                            <a href="index.html" class="lang-option current">🇬🇧 English</a>
+                            <a href="index-fr.html" class="lang-option">🇫🇷 Français</a>
+                        </div>
+                    </div>
+                </li>
             </ul>
             <div class="hamburger">
                 <span></span>
@@ -40,7 +52,7 @@
                 <h2 class="hero-subtitle" data-aos="fade-up" data-aos-delay="400">PhD in Machine Learning</h2>
                 <p class="hero-description" data-aos="fade-up" data-aos-delay="600">AI & Machine Learning Researcher specializing in healthcare applications, multimodal learning, and clinical risk assessment</p>
                 <div class="hero-buttons" data-aos="fade-up" data-aos-delay="800">
-                    <a href="#contact" class="btn btn-primary">Get in Touch</a>
+                    <a href="#about" class="btn btn-primary">Get in Touch</a>
                     <a href="#projects" class="btn btn-secondary">View Projects</a>
                 </div>
             </div>
@@ -194,7 +206,7 @@
             <h2 class="section-title" data-aos="fade-up">Technical Skills</h2>
             <div class="skills-grid">
                 <div class="skill-category" data-aos="flip-left" data-aos-delay="100">
-                    <h3><i class="fas fa-code"></i> Programming Languages</h3>
+                    <h3><i class="fas fa-code"></i> Programming</h3>
                     <div class="skill-items">
                         <div class="skill-item">
                             <span>Python</span>
@@ -203,82 +215,99 @@
                             </div>
                         </div>
                         <div class="skill-item">
-                            <span>MATLAB</span>
+                            <span>Javascript/Typescript</span>
                             <div class="skill-bar">
                                 <div class="skill-progress" style="width: 85%"></div>
                             </div>
                         </div>
                         <div class="skill-item">
-                            <span>C/C++</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" style="width: 75%"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="skill-category" data-aos="flip-left" data-aos-delay="200">
-                    <h3><i class="fas fa-brain"></i> ML/AI Frameworks</h3>
-                    <div class="skill-items">
-                        <div class="skill-item">
-                            <span>TensorFlow/Keras</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" style="width: 90%"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <span>PyTorch</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" style="width: 85%"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <span>LangChain</span>
+                            <span>Bash/Shell</span>
                             <div class="skill-bar">
                                 <div class="skill-progress" style="width: 80%"></div>
                             </div>
                         </div>
                     </div>
                 </div>
-                <div class="skill-category" data-aos="flip-left" data-aos-delay="300">
-                    <h3><i class="fas fa-database"></i> Data & Tools</h3>
+                <div class="skill-category" data-aos="flip-left" data-aos-delay="200">
+                    <h3><i class="fas fa-brain"></i> Machine Learning</h3>
                     <div class="skill-items">
                         <div class="skill-item">
-                            <span>Data Analysis</span>
+                            <span>Deep Learning & Neural Networks</span>
                             <div class="skill-bar">
                                 <div class="skill-progress" style="width: 90%"></div>
                             </div>
                         </div>
                         <div class="skill-item">
-                            <span>Computer Vision</span>
+                            <span>Transfer Learning & Fine-tuning</span>
                             <div class="skill-bar">
                                 <div class="skill-progress" style="width: 85%"></div>
                             </div>
                         </div>
                         <div class="skill-item">
-                            <span>NLP</span>
+                            <span>LLM & Generative AI</span>
                             <div class="skill-bar">
                                 <div class="skill-progress" style="width: 88%"></div>
                             </div>
                         </div>
                     </div>
                 </div>
-                <div class="skill-category" data-aos="flip-left" data-aos-delay="400">
-                    <h3><i class="fas fa-cogs"></i> AI Engineering</h3>
+                <div class="skill-category" data-aos="flip-left" data-aos-delay="300">
+                    <h3><i class="fas fa-tools"></i> Tools & Frameworks</h3>
                     <div class="skill-items">
                         <div class="skill-item">
-                            <span>Prompt Engineering</span>
+                            <span>LangChain & OpenAI</span>
                             <div class="skill-bar">
-                                <div class="skill-progress" style="width: 92%"></div>
+                                <div class="skill-progress" style="width: 90%"></div>
                             </div>
                         </div>
                         <div class="skill-item">
-                            <span><a href="https://www.philschmid.de/context-engineering?utm_source=tldrai" target="_blank" style="color: inherit; text-decoration: none;">Context Engineering</a></span>
+                            <span>Speech Recognition</span>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <span>Document Processing</span>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 85%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="skill-category" data-aos="flip-left" data-aos-delay="400">
+                    <h3><i class="fas fa-chart-line"></i> Data Science</h3>
+                    <div class="skill-items">
+                        <div class="skill-item">
+                            <span>Statistical Analysis</span>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <span>Medical Image Processing</span>
                             <div class="skill-bar">
                                 <div class="skill-progress" style="width: 88%"></div>
                             </div>
                         </div>
                         <div class="skill-item">
-                            <span>Agent Development</span>
+                            <span>Optimization Algorithms</span>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 85%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="skill-category" data-aos="flip-left" data-aos-delay="500">
+                    <h3><i class="fas fa-language"></i> Langues</h3>
+                    <div class="skill-items">
+                        <div class="skill-item">
+                            <span>French</span>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 100%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <span>English</span>
                             <div class="skill-bar">
                                 <div class="skill-progress" style="width: 85%"></div>
                             </div>
@@ -315,31 +344,6 @@
                             <span>GitHub Profile</span>
                         </a>
                     </div>
-                </div>
-                <div class="contact-form-container" data-aos="fade-left" data-aos-delay="300">
-                    <h3>Send a Message</h3>
-                    <form class="contact-form" action="mailto:moreau.p.02@gmail.com" method="post" enctype="text/plain">
-                        <div class="form-group">
-                            <label for="name">Name</label>
-                            <input type="text" id="name" name="name" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="email">Email</label>
-                            <input type="email" id="email" name="email" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="subject">Subject</label>
-                            <input type="text" id="subject" name="subject" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="message">Message</label>
-                            <textarea id="message" name="message" rows="5" required></textarea>
-                        </div>
-                        <button type="submit" class="btn btn-primary">
-                            <i class="fas fa-paper-plane"></i>
-                            Send Message
-                        </button>
-                    </form>
                 </div>
             </div>
         </div>
