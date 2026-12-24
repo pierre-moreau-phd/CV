@@ -198,6 +198,218 @@
     });
   })();
 
+  // Fond de l'en-tête (sur ordinateur) : douze points pâles, chacun piloté par un petit réseau de neurones,
+  // cherchent à rejoindre la souris. Les murs sont la page elle-même : les lettres du nom à leur forme exacte,
+  // les lignes de texte, les boutons, les images et les filets. Les réseaux de départ ont été évolués hors ligne
+  // (neuro-évolution sur des relevés de cette page à 1024, 1280 et 1440 px) ; la population continue d'évoluer
+  // pendant la visite. Rien n'est scripté : quand un point se cogne, c'est son réseau qui s'est trompé.
+  (function () {
+    var canvas = document.querySelector(".fond-ia");
+    if (!canvas || !canvas.getContext) return;
+    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) { canvas.remove(); return; }
+    var ctx = canvas.getContext("2d");
+    var main = canvas.parentElement;
+    var CELL = 3, N = 12, ELITE = 4, GEN_FRAMES = 600, HMAX = 980, MINW = 720;
+    var NIN = 9, NHID = 8, NOUT = 2, NG = NIN * NHID + NHID + NHID * NOUT + NOUT;
+    var RAYS = [-1, -0.5, 0, 0.5, 1], RAYLEN = 80, TURN = 0.14;
+    var GRAINES = [[.45,-1.07,-1.77,.44,3.46,.1,.85,-2.22,.97,-.23,-2.2,1.24,-2.71,-1.63,2.12,-1.54,1.01,-.21,1.83,1.55,-1.35,-2.96,.07,.87,4.25,.84,-3.39,-1.79,0,1.65,.77,.7,1.64,.68,-1.14,-1.75,-2,-2.16,1.03,-1.27,2.09,-3.5,1.57,.2,.68,-.4,.47,.86,4.11,2.32,-.26,-.97,-1.09,-1.58,.4,3.04,-4.16,.47,1.74,.25,.72,-.06,-5.01,-1.74,.55,-1.73,1.76,-1.93,1.37,.14,3.15,-2.57,-2.53,1.77,1.19,.28,.15,2.56,.3,-.95,.22,-1.94,.03,4.76,-.34,1.5,-.49,2.8,-2.84,-1.34,1.63,-1.62,.84,-.37,-1.31,-1.2,-2.58,-2.79],[1.07,-1.3,-1.73,.39,3.15,-.92,.55,-1.52,.76,-.38,-1.65,1.4,-2.24,-1.46,2.9,-2.15,.47,-.99,1.53,1.86,-1.47,-2.42,.45,.3,3.88,.41,-3.16,-1.48,.09,1.65,.54,.7,2.19,1.63,-.19,-2.19,-1.88,-1.93,1.22,-1.84,.72,-4.46,1.62,1.23,.39,.79,.61,-.39,3.35,1.84,-.13,-1.41,-1.42,-1.59,.84,2.19,-3.72,.82,1.74,.98,.82,.5,-5.53,-1.35,.67,-1.51,1.3,-1.3,1.7,.25,3.09,-2.04,-2.88,1.81,.96,.47,-.33,1.98,.12,-.79,.02,-1.84,-.56,4.94,.56,2.47,-.12,2.48,-2.69,-1.67,.92,.33,1.74,.12,-1.77,-.4,-2.8,-2.87],[1.07,-1.5,-1.73,.39,3.15,.13,.85,-1.52,.63,-.38,-1.65,1.4,-2.18,-1.61,2.9,-2.15,.47,-.99,1.53,1.86,-1.49,-2.42,.45,.3,3.88,.69,-3.16,-1.48,.09,1.4,.54,.9,2.19,1.63,-.19,-2.19,-1.43,-1.93,1.22,-1.84,.81,-4.25,1.62,.74,.39,.79,.61,-.17,3.35,1.84,-.13,-1.41,-1.42,-1.59,.84,2.48,-4.23,.69,1.74,.39,.82,.5,-5.53,-1.35,.67,-1.51,1.3,-1.3,1.75,.25,3.09,-2.04,-2.88,1.81,.96,.47,-.33,1.98,.12,-1.62,.02,-1.84,-.56,4.75,.56,1.93,-.12,2.48,-2.69,-1.67,.92,.07,2.1,.12,-1.77,-.4,-2.8,-2.87],[.75,-1.3,-1.96,.4,3.73,-.26,.85,-1.82,1.2,-.34,-1.84,1.06,-1.99,-1.59,2.33,-1.23,.71,-.83,1.4,1.5,-1.92,-2.42,.84,.79,4.36,.83,-4.21,-1.46,-.54,1.65,1.3,.7,2.69,1.76,-1.41,-2.17,-2.19,-2.44,1.44,-1.46,.91,-4.18,1.09,.16,.41,.33,.32,.03,3.74,2.33,-.05,-1.41,-.68,-1.42,.57,2.48,-3.88,.81,2.21,.5,.92,-.03,-5.01,-1.06,.58,-1.9,.95,-1.2,.77,.34,3.09,-2.56,-2.68,1.48,1.26,.47,-.66,2.22,.32,-.87,-.75,-1.84,-.55,5.19,-.18,2.14,.26,3.21,-2.71,-1.5,1.26,-.04,2,.12,-1.77,-1.01,-2.8,-2.38]];
+    var W = 0, H = 0, gw = 0, gh = 0, grid = null, dpr = 1;
+    var agents = [], frame = 0, gen = 0, raf = 0, visible = true, target = null, t = Math.random() * 100;
+    var rand = Math.random, inp = new Float32Array(NIN), out = [0, 0], hid = new Float32Array(NHID);
+
+    function gauss() { var u = rand() || 1e-9, v = rand(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+    function randomGenome() { var g = new Float32Array(NG); for (var i = 0; i < NG; i++) g[i] = gauss() * 0.8; return g; }
+
+    function think(g) {
+      var b = NIN * NHID, w2 = b + NHID;
+      for (var h = 0; h < NHID; h++) {
+        var a = g[b + h];
+        for (var i = 0; i < NIN; i++) a += g[h * NIN + i] * inp[i];
+        hid[h] = Math.tanh(a);
+      }
+      for (var k = 0; k < NOUT; k++) {
+        var s = g[w2 + NHID * NOUT + k];
+        for (var j = 0; j < NHID; j++) s += g[w2 + k * NHID + j] * hid[j];
+        out[k] = Math.tanh(s);
+      }
+    }
+
+    function blocked(x, y) {
+      if (x < 3 || y < 3 || x > W - 3 || y > H - 3) return true;
+      return grid[((y / CELL) | 0) * gw + ((x / CELL) | 0)] === 1;
+    }
+
+    // Carte des murs, à la résolution de la grille (une case = CELL pixels).
+    function build() {
+      var r = main.getBoundingClientRect(), ox = r.left, oy = r.top;
+      W = Math.round(r.width); H = Math.min(HMAX, Math.round(r.height));
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = W * dpr; canvas.height = H * dpr; canvas.style.height = H + "px";
+      gw = Math.ceil(W / CELL); gh = Math.ceil(H / CELL);
+      grid = new Uint8Array(gw * gh);
+      function fill(x0, y0, x1, y1) {
+        x0 -= ox; x1 -= ox; y0 -= oy; y1 -= oy;
+        if (y0 > H || y1 < 0 || x1 < 0 || x0 > W) return;
+        var c0 = Math.max(0, Math.floor(x0 / CELL)), c1 = Math.min(gw - 1, Math.floor(x1 / CELL));
+        var r0 = Math.max(0, Math.floor(y0 / CELL)), r1 = Math.min(gh - 1, Math.floor(y1 / CELL));
+        for (var y = r0; y <= r1; y++) for (var x = c0; x <= c1; x++) grid[y * gw + x] = 1;
+      }
+      var range = document.createRange(), h1 = main.querySelector("h1");
+      // Le nom : chaque lettre redessinée hors écran, pour que les points butent sur sa vraie forme.
+      if (h1) {
+        var off = document.createElement("canvas"); off.width = gw; off.height = gh;
+        var oc = off.getContext("2d"), cs = getComputedStyle(h1);
+        oc.setTransform(1 / CELL, 0, 0, 1 / CELL, 0, 0);
+        oc.font = cs.fontStyle + " " + cs.fontWeight + " " + cs.fontSize + " " + cs.fontFamily;
+        oc.textBaseline = "alphabetic";
+        var m = oc.measureText("M"), fs = parseFloat(cs.fontSize);
+        var asc = m.fontBoundingBoxAscent || fs * 0.8, desc = m.fontBoundingBoxDescent || fs * 0.2;
+        var tw1 = document.createTreeWalker(h1, NodeFilter.SHOW_TEXT), n1;
+        while ((n1 = tw1.nextNode())) {
+          for (var c = 0; c < n1.length; c++) {
+            var ch = n1.nodeValue[c]; if (!ch.trim()) continue;
+            range.setStart(n1, c); range.setEnd(n1, c + 1);
+            var q1 = range.getBoundingClientRect(); if (!q1.width) continue;
+            oc.fillText(ch, q1.left - ox, q1.top - oy + (q1.height - asc - desc) / 2 + asc);
+          }
+        }
+        var px = oc.getImageData(0, 0, gw, gh).data;
+        for (var p = 0; p < gw * gh; p++) if (px[p * 4 + 3] > 60) grid[p] = 1;
+      }
+      // Les autres textes : une boîte par ligne.
+      var tw = document.createTreeWalker(main, NodeFilter.SHOW_TEXT), n;
+      while ((n = tw.nextNode())) {
+        if (!n.nodeValue.trim() || (h1 && h1.contains(n))) continue;
+        range.selectNodeContents(n);
+        var rs = range.getClientRects();
+        for (var k = 0; k < rs.length; k++) fill(rs[k].left, rs[k].top, rs[k].right, rs[k].bottom);
+      }
+      // Boutons, images, la simulation et les filets (bordures).
+      var els = main.querySelectorAll("*");
+      for (var e = 0; e < els.length; e++) {
+        var el = els[e]; if (el === canvas) continue;
+        var b = el.getBoundingClientRect();
+        if (!b.width || b.top - oy > H) continue;
+        if (el.matches(".btn, .lang-switch, canvas, img, video")) { fill(b.left, b.top, b.right, b.bottom); continue; }
+        var st = getComputedStyle(el);
+        if (st.borderTopStyle !== "none" && parseFloat(st.borderTopWidth) > 0) fill(b.left, b.top, b.right, b.top + 1);
+        if (st.borderBottomStyle !== "none" && parseFloat(st.borderBottomWidth) > 0) fill(b.left, b.bottom - 1, b.right, b.bottom);
+        if (st.borderLeftStyle !== "none" && parseFloat(st.borderLeftWidth) > 0) fill(b.left, b.top, b.left + 1, b.bottom);
+        if (st.borderRightStyle !== "none" && parseFloat(st.borderRightWidth) > 0) fill(b.right - 1, b.top, b.right, b.bottom);
+      }
+    }
+
+    function freeSpot() {
+      var hh = Math.min(H, 720);
+      for (var i = 0; i < 500; i++) {
+        var x = 12 + rand() * (W - 24), y = 12 + rand() * (hh - 24);
+        if (!blocked(x, y) && !blocked(x + 5, y) && !blocked(x - 5, y) && !blocked(x, y + 5) && !blocked(x, y - 5)) return [x, y];
+      }
+      return [W / 2, 20];
+    }
+    function place(a) { var s = freeSpot(); a.x = s[0]; a.y = s[1]; a.h = rand() * 2 * Math.PI; a.stuck = 0; }
+
+    function mutant(g, rate, sigma) {
+      var c = new Float32Array(g);
+      for (var k = 0; k < NG; k++) if (rand() < rate) c[k] += gauss() * sigma;
+      return c;
+    }
+    function spawn() {
+      agents = [];
+      for (var i = 0; i < N; i++) {
+        var base = GRAINES.length === 4 && GRAINES[0].length === NG ? Float32Array.from(GRAINES[i % 4]) : randomGenome();
+        var a = { g: i < 4 ? base : mutant(base, 0.1, 0.2), fit: 0, bump: 0 };
+        place(a); agents.push(a);
+      }
+    }
+
+    function evolve() {
+      frame = 0; gen++;
+      var ranked = agents.slice().sort(function (a, b) { return b.fit - a.fit; }), next = [];
+      for (var i = 0; i < ELITE; i++) next.push(ranked[i].g);
+      while (next.length < N) {
+        next.push(mutant(ranked[Math.floor(Math.pow(rand(), 2) * 6)].g, 0.1, 0.2));
+      }
+      // Les nouveaux génomes reprennent les corps existants : pas de saut à l'écran.
+      for (var j = 0; j < N; j++) { agents[j].g = next[j]; agents[j].fit = 0; }
+    }
+
+    function step() {
+      t += 1 / 60;
+      var hh = Math.min(H, 720), tx, ty;
+      if (target) { tx = target[0]; ty = target[1]; }
+      else { tx = W * (0.5 + 0.42 * Math.sin(t * 0.11)); ty = hh * (0.5 + 0.38 * Math.sin(t * 0.17 + 1)); }
+      for (var i = 0; i < N; i++) {
+        var a = agents[i];
+        for (var r = 0; r < RAYS.length; r++) {
+          var ang = a.h + RAYS[r], cx = Math.cos(ang), cy = Math.sin(ang), d = 1;
+          for (var s = 4; s <= RAYLEN; s += 4) if (blocked(a.x + cx * s, a.y + cy * s)) { d = s / RAYLEN; break; }
+          inp[r] = d;
+        }
+        var dx = tx - a.x, dy = ty - a.y, dist = Math.sqrt(dx * dx + dy * dy), rel = Math.atan2(dy, dx) - a.h;
+        inp[5] = Math.sin(rel); inp[6] = Math.cos(rel); inp[7] = Math.min(1, dist / 300); inp[8] = 1;
+        think(a.g);
+        a.h += out[0] * TURN;
+        var v = 0.35 + 0.55 * (out[1] + 1);
+        var nx = a.x + Math.cos(a.h) * v, ny = a.y + Math.sin(a.h) * v;
+        if (blocked(nx, ny)) { a.bump = 16; a.stuck++; a.fit -= 0.3; }
+        else { a.x = nx; a.y = ny; a.stuck = 0; }
+        // Anti-blocage : un point coincé trop longtemps est replacé ailleurs (son génome reste pénalisé).
+        if (a.stuck > 240) place(a);
+        if (a.bump) a.bump--;
+        a.fit += 1 - Math.min(1, dist / 250);
+      }
+      if (++frame >= GEN_FRAMES) evolve();
+    }
+
+    function draw() {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      ctx.lineWidth = 1.2; ctx.lineCap = "round";
+      for (var i = 0; i < N; i++) {
+        var a = agents[i], al = a.bump ? 0.6 : 0.34;
+        ctx.strokeStyle = "rgba(169, 184, 255, " + (al * 0.45) + ")";
+        ctx.beginPath(); ctx.moveTo(a.x - Math.cos(a.h) * 6, a.y - Math.sin(a.h) * 6); ctx.lineTo(a.x, a.y); ctx.stroke();
+        ctx.fillStyle = "rgba(169, 184, 255, " + al + ")";
+        ctx.beginPath(); ctx.arc(a.x, a.y, 1.8, 0, 6.2832); ctx.fill();
+      }
+    }
+
+    var actif = false; // seulement sur un écran assez large (sur téléphone, le texte occupe toute la largeur)
+    function loop() { raf = 0; if (!actif || !visible || document.hidden || !grid) return; step(); draw(); raf = requestAnimationFrame(loop); }
+    function wake() { if (!raf && actif && visible && !document.hidden && grid) raf = requestAnimationFrame(loop); }
+    function demarrer() {
+      actif = window.innerWidth >= MINW;
+      if (!actif) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, canvas.width, canvas.height); return; }
+      build();
+      if (!agents.length) spawn(); else agents.forEach(function (a) { if (blocked(a.x, a.y)) place(a); });
+      wake();
+    }
+
+    function pointer(e) {
+      var r = main.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      target = (x >= 0 && x <= W && y >= 0 && y <= Math.min(H, 760)) ? [x, y] : null;
+    }
+    window.addEventListener("pointermove", function (e) { if (e.pointerType === "mouse") pointer(e); }, { passive: true });
+    window.addEventListener("pointerdown", pointer, { passive: true });
+    document.documentElement.addEventListener("mouseleave", function () { target = null; });
+    document.addEventListener("visibilitychange", wake);
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; wake(); }).observe(canvas);
+
+    var resizeTimer = 0;
+    window.addEventListener("resize", function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(demarrer, 200);
+    });
+
+    // Après les polices et l'animation d'entrée de l'en-tête, pour mesurer les lettres à leur place finale.
+    var ready = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+    ready.then(function () {
+      var anims = document.getAnimations ? document.getAnimations().map(function (a) { return a.finished.catch(function () {}); }) : [];
+      return Promise.race([Promise.all(anims), new Promise(function (r) { setTimeout(r, 2500); })]);
+    }).then(function () { setTimeout(demarrer, 100); });
+  })();
+
   // Menu « CV (PDF) » de la barre : se ferme au clic ailleurs, après un choix ou avec Échap.
   (function () {
     var menus = document.querySelectorAll("details.cv-menu");
