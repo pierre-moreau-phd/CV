@@ -37,7 +37,7 @@ const COMMON = {
 
 const SEO = {
   en: {
-    title: "Pierre Moreau — ML Engineer, healthcare AI (LLMs, speech-to-text)",
+    title: "Pierre Moreau — PhD, ML Engineer in healthcare AI (LLMs, speech-to-text)",
     description:
       "ML Engineer with a PhD in computer science: 7 years of AI applied to healthcare, from model to deployed product. LLMs and speech-to-text (Whisper, RAG, fine-tuning), predictive models on real hospital data, MLOps. Amiens, France.",
     keywords:
@@ -61,7 +61,7 @@ const SEO = {
     ogLocaleAlt: "fr_FR",
   },
   fr: {
-    title: "Pierre Moreau — ML Engineer, IA santé (LLM, speech-to-text)",
+    title: "Pierre Moreau — Docteur en informatique, ML Engineer en IA santé",
     description:
       "ML Engineer et docteur en informatique : 7 ans d'IA appliquée à la santé, du modèle au produit déployé. LLM et speech-to-text (Whisper, RAG, fine-tuning), modèles prédictifs sur données hospitalières réelles, MLOps. Amiens.",
     keywords:
@@ -90,26 +90,46 @@ const SEO = {
    CONTENU propre au site (par langue)
    ============================================================ */
 const GH = "https://github.com/pierre-moreau-phd/";
-const GAMES = {
-  en: [
-    ["Flappy-NEAT", "100 agents learn Flappy Bird from scratch through NEAT neuroevolution.", "NEAT, Python"],
-    ["Penalty-AI", "Shooter and keeper trained by self-play converge to the game-theoretic Nash equilibrium.", "Self-play, RL"],
-    ["Football-AI", "Small agents learn 1v1 and team football by reinforcement: shooting, dribbling and saves emerge on their own.", "PPO, Python"],
-    ["Pacman-AI", "A Deep Q-Network agent learns Pac-Man from the raw game state.", "DQN, Gymnasium"],
-    ["SpaceInvaders-AI", "An RL agent plays Space Invaders while its neural network is drawn live.", "RL, NumPy"],
-    ["Snake", "Snake mastered by Deep Q-Learning, with several agents compared side by side.", "Deep Q-Learning"],
-    ["Petri-AI", "Cells driven by tiny neural networks reproduce, mutate and evolve by natural selection.", "Neuroevolution, Python"],
-  ],
-  fr: [
-    ["Flappy-NEAT", "100 agents apprennent Flappy Bird de zéro par neuro-évolution NEAT.", "NEAT, Python"],
-    ["Penalty-AI", "Tireur et gardien entraînés en self-play convergent vers l'équilibre de Nash.", "Self-play, RL"],
-    ["Football-AI", "Des mini-agents apprennent le foot en 1v1 et en équipe par renforcement : tir, dribble et parade émergent seuls.", "PPO, Python"],
-    ["Pacman-AI", "Un agent Deep Q-Network apprend Pac-Man depuis l'état brut du jeu.", "DQN, Gymnasium"],
-    ["SpaceInvaders-AI", "Un agent RL joue à Space Invaders pendant que son réseau de neurones s'affiche en direct.", "RL, NumPy"],
-    ["Snake", "Snake maîtrisé par Deep Q-Learning, avec plusieurs agents comparés côte à côte.", "Deep Q-Learning"],
-    ["Petri-AI", "Des cellules pilotées par de petits réseaux de neurones se reproduisent, mutent et évoluent par sélection naturelle.", "Neuro-évolution, Python"],
-  ],
-};
+// Jeux appris par l'IA. repo = nom du dépôt GitHub public (sinon pas de lien).
+// Chaque jeu a une image (img/games/<slug>.jpg) et une boucle muette de 6 s (<slug>.mp4).
+const GAMES = [
+  { slug: "mario-ai", name: "Mario-AI", tech: "PPO, Python",
+    en: "A PPO agent learns to finish level 1-1 of Super Mario Bros. on an emulator, from the screen alone: 5 out of 5 on replay.",
+    fr: "Une IA (PPO) apprend à finir le niveau 1-1 de Super Mario Bros. sur émulateur, à partir de l'écran seul : 5 réussites sur 5 au rejeu." },
+  { slug: "breakout-ai", name: "Breakout-AI", tech: "DQN, PyTorch",
+    en: "A DQN learns Breakout. With a revised reward, it digs the tunnel that sends the ball behind the wall in 40% of games.",
+    fr: "Un DQN apprend Breakout. Avec une récompense revue, il creuse le tunnel qui envoie la balle derrière le mur dans 40 % des parties." },
+  { slug: "football-ai", name: "Football-AI", repo: "Football-AI", tech: "PPO, Python",
+    en: "Small agents learn 1v1 and team football by reinforcement: shooting, dribbling and saves emerge on their own.",
+    fr: "Des mini-agents apprennent le foot en 1v1 et en équipe par renforcement : tir, dribble et parade émergent seuls." },
+  { slug: "tower-ai", name: "Tower-AI", tech: { en: "Neuroevolution, Python", fr: "Neuro-évolution, Python" },
+    en: "Four AIs fight over a board. Only the reward changes, and it shapes three personalities: settler, hunter, scavenger.",
+    fr: "Quatre IA se disputent un plateau. Seul le barème de récompense change, et il fait naître trois personnalités : colon, chasseur, charognard." },
+  { slug: "penalty-ai", name: "Penalty-AI", repo: "Penalty-AI", tech: "Self-play, RL",
+    en: "Shooter and keeper trained by self-play converge to the game-theoretic Nash equilibrium.",
+    fr: "Tireur et gardien entraînés en self-play convergent vers l'équilibre de Nash." },
+  { slug: "flappy-neat", name: "Flappy-NEAT", repo: "Flappy-NEAT", tech: "NEAT, Python",
+    en: "100 agents learn Flappy Bird from scratch through NEAT neuroevolution.",
+    fr: "100 agents apprennent Flappy Bird de zéro par neuro-évolution NEAT." },
+  { slug: "spaceinvaders-ai", name: "SpaceInvaders-AI", repo: "SpaceInvaders-AI", tech: "RL, NumPy",
+    en: "An RL agent plays Space Invaders while its neural network is drawn live.",
+    fr: "Un agent RL joue à Space Invaders pendant que son réseau de neurones s'affiche en direct." },
+  { slug: "pacman-ai", name: "Pacman-AI", repo: "Pacman-AI", tech: "DQN, Gymnasium",
+    en: "A Deep Q-Network agent learns Pac-Man from the raw game state.",
+    fr: "Un agent Deep Q-Network apprend Pac-Man depuis l'état brut du jeu." },
+  { slug: "snake", name: "Snake", repo: "Snake", tech: "Deep Q-Learning",
+    en: "Snake mastered by Deep Q-Learning, with several agents compared side by side.",
+    fr: "Snake maîtrisé par Deep Q-Learning, avec plusieurs agents comparés côte à côte." },
+  { slug: "petri-ai", name: "Petri-AI", repo: "Petri-AI", tech: { en: "Neuroevolution, Python", fr: "Neuro-évolution, Python" },
+    en: "Cells driven by tiny neural networks reproduce, mutate and evolve by natural selection.",
+    fr: "Des cellules pilotées par de petits réseaux de neurones se reproduisent, mutent et évoluent par sélection naturelle." },
+  { slug: "agar-ai", name: "Agar-AI", tech: { en: "Neuroevolution, artificial life", fr: "Neuro-évolution, vie artificielle" },
+    en: "As in Agar.io, you eat smaller cells and eating makes you grow: an arms race makes gigantism emerge.",
+    fr: "Comme dans Agar.io, on mange plus petit que soi et manger fait grossir : une course aux armements fait émerger le gigantisme." },
+  { slug: "pixelwar", name: "PixelWar", tech: { en: "Neuroevolution, self-play", fr: "Neuro-évolution, self-play" },
+    en: "Two teams of three AIs repaint the screen with every shot: the coloured area is the score.",
+    fr: "Deux équipes de trois IA repeignent l'écran à chaque tir : la surface colorée est le score." },
+];
 
 const CONTENT = {
   en: {
@@ -124,9 +144,9 @@ const CONTENT = {
       cvLong: "Download my resume (PDF)", contact: "Get in touch", now: "Currently", top: "Back to top",
     },
     hero: {
-      title: "ML Engineer in healthcare AI: LLMs, speech‑to‑text and predictive models",
+      title: ["PhD in computer science", "ML Engineer in healthcare AI"],
       lede:
-        "PhD in computer science, working on AI applied to healthcare since 2019, from model to deployed product. Now a postdoc with Amiens-Picardie University Hospital, building prediction models on more than 200,000 emergency visits. Before that, AI lead for healthcare at Capgemini Engineering, managing a team of 20 people.",
+        "LLMs, speech‑to‑text and predictive models on real hospital data: I have been working on AI applied to healthcare since 2019, from model to deployed product. Now a postdoc with Amiens-Picardie University Hospital, building prediction models on more than 200,000 emergency visits. Before that, AI lead for healthcare at Capgemini Engineering, managing a team of 20 people.",
       place: "Amiens, France, remote or hybrid",
       now: [
         { title: "Postdoc on the RAUC project", desc: "Predicting emergency surgery and 30-day readmission at emergency-department discharge." },
@@ -161,7 +181,7 @@ const CONTENT = {
     },
     games: {
       title: "Games learned by AI",
-      sub: "Small open-source Python projects where an agent learns to play, or a population learns to survive, from scratch.",
+      sub: "Python projects where an agent learns to play, or a population learns to survive, from scratch. Hover over a game to watch it; the linked ones are open source.",
       code: "Code on GitHub",
     },
     skills: { title: "Skills" },
@@ -192,9 +212,9 @@ const CONTENT = {
       cvLong: "Télécharger mon CV (PDF)", contact: "Me contacter", now: "En ce moment", top: "Haut de page",
     },
     hero: {
-      title: "ML Engineer en IA santé : LLM, speech‑to‑text et modèles prédictifs",
+      title: ["Docteur en informatique", "ML Engineer en IA santé"],
       lede:
-        "Docteur en informatique, je fais de l'IA appliquée à la santé depuis 2019, du modèle au produit déployé. Aujourd'hui en post-doc avec le CHU Amiens-Picardie, je construis des modèles de prédiction sur plus de 200 000 passages aux urgences. Avant, responsable IA santé chez Capgemini Engineering, avec une équipe de 20 personnes.",
+        "LLM, speech‑to‑text et modèles prédictifs sur données hospitalières réelles : je fais de l'IA appliquée à la santé depuis 2019, du modèle au produit déployé. Aujourd'hui en post-doc avec le CHU Amiens-Picardie, je construis des modèles de prédiction sur plus de 200 000 passages aux urgences. Avant, responsable IA santé chez Capgemini Engineering, avec une équipe de 20 personnes.",
       place: "Amiens, télétravail ou hybride",
       now: [
         { title: "Post-doc sur le projet RAUC", desc: "Prédire le passage au bloc en urgence et la réhospitalisation à 30 jours dès la sortie des urgences." },
@@ -229,7 +249,7 @@ const CONTENT = {
     },
     games: {
       title: "Jeux appris par l'IA",
-      sub: "Petits projets open source en Python : un agent apprend à jouer, ou une population à survivre, en partant de zéro.",
+      sub: "Projets Python où un agent apprend à jouer, ou une population à survivre, en partant de zéro. Survolez un jeu pour le voir jouer ; ceux avec un lien sont open source.",
       code: "Code sur GitHub",
     },
     skills: { title: "Compétences" },
@@ -246,6 +266,36 @@ const CONTENT = {
       lead: "Pour un projet, une question sur l'IA appliquée ou un poste, écrivez-moi.",
     },
     footer: "Site statique, généré par build.js.",
+  },
+};
+
+/* Texte « À propos » : brouillon à faire valider par Pierre (caractère). */
+const ABOUT = {
+  en: {
+    title: "About me",
+    paras: [
+      "What drives me is going from a real problem to a tool people actually use: understand the need, build, measure honestly, then ship. I am demanding about evaluation: protocol written before testing, confidence intervals, and I prefer a solid negative result to a fragile gain.",
+      "I am autonomous and curious about everything. Outside work, I build apps for my own needs (ReapIt came out of my strength-training sessions) and I teach AIs to play video games for short explainer videos.",
+    ],
+  },
+  fr: {
+    title: "À propos",
+    paras: [
+      "Ce qui me motive, c'est d'aller du problème réel jusqu'à l'outil qu'on utilise vraiment : comprendre le besoin, construire, mesurer honnêtement, puis livrer. Je suis exigeant sur l'évaluation : protocole écrit avant les tests, intervalles de confiance, et je préfère un résultat négatif solide à un gain fragile.",
+      "Je suis autonome et curieux de tout. En dehors du travail, je développe des applis pour mes propres besoins (ReapIt est née de mes séances de musculation) et je fais apprendre des jeux vidéo à des IA pour des vidéos de vulgarisation.",
+    ],
+  },
+};
+
+/* Mini-simulation de l'en-tête (script.js) : une vraie neuro-évolution, rien de précalculé. */
+const SIM = {
+  en: {
+    caption: "60 agents learn to get through the obstacles by neuroevolution, live in your browser.",
+    gen: "Generation", best: "record", unit: "obstacles", fast: "Speed up", normal: "Normal speed", reset: "New population", play: "Play the simulation",
+  },
+  fr: {
+    caption: "60 agents apprennent à franchir les obstacles par neuro-évolution, en direct dans votre navigateur.",
+    gen: "Génération", best: "record", unit: "obstacles", fast: "Accélérer", normal: "Vitesse normale", reset: "Nouvelle population", play: "Lancer la simulation",
   },
 };
 
@@ -334,12 +384,12 @@ function header(lang, t) {
 </header>`;
 }
 
-function hero(t) {
+function hero(lang, t) {
   const h = t.hero;
   return `<section class="hero wrap">
   <div class="hero-main">
     <h1>Pierre Moreau</h1>
-    <p class="hero-title">${esc(h.title)}</p>
+    <p class="hero-title">${h.title.map((l) => `<span>${esc(l)}</span>`).join(" ")}</p>
     <p class="hero-lede">${esc(h.lede)}</p>
     <div class="hero-actions">
       <a class="btn btn-primary" href="#contact">${esc(t.ui.contact)}</a>
@@ -347,11 +397,32 @@ function hero(t) {
     </div>
     <p class="hero-place">${esc(h.place)}</p>
   </div>
-  <aside class="now" aria-labelledby="now-title">
-    <h2 id="now-title">${esc(t.ui.now)}</h2>
-    <ul>${list(h.now, (n) => `<li><h3>${esc(n.title)}</h3><p>${esc(n.desc)}</p></li>`)}</ul>
-  </aside>
+  <div class="hero-side">
+    ${sim(lang)}
+    <aside class="now" aria-labelledby="now-title">
+      <h2 id="now-title">${esc(t.ui.now)}</h2>
+      <ul>${list(h.now, (n) => `<li><h3>${esc(n.title)}</h3><p>${esc(n.desc)}</p></li>`)}</ul>
+    </aside>
+  </div>
 </section>`;
+}
+
+function sim(lang) {
+  const m = SIM[lang];
+  const data = ["gen", "best", "unit", "fast", "normal", "reset", "play"].map((k) => ` data-l-${k}="${esc(m[k])}"`).join("");
+  return `<figure class="sim" data-sim${data}>
+      <canvas aria-hidden="true"></canvas>
+      <figcaption>
+        <span class="sim-cap">${esc(m.caption)}</span>
+        <span class="sim-bar"><span class="sim-stats" data-sim-stats>${esc(m.gen)} 1</span><button type="button" class="sim-speed" data-sim-speed hidden>${esc(m.fast)}</button></span>
+      </figcaption>
+    </figure>`;
+}
+
+function about(lang) {
+  const a = ABOUT[lang];
+  return section("about", a.title, list(a.paras, (p) => `    <p class="about-p">${esc(p)}</p>
+`));
 }
 
 const section = (id, title, body, extra = "") =>
@@ -387,13 +458,21 @@ function projects(t) {
 
 function games(lang, t) {
   const g = t.games;
-  const cards = list(GAMES[lang], ([name, desc, tech]) => `      <article class="game">
-        <img src="img/games/${name.toLowerCase()}.jpg" alt="" loading="lazy" width="640" height="400">
-        <h3>${ext(GH + name, name)}</h3>
-        <p>${esc(desc)}</p>
+  const cards = list(GAMES, (x) => {
+    const tech = typeof x.tech === "string" ? x.tech : x.tech[lang];
+    const video = fs.existsSync(path.join(__dirname, "img/games", x.slug + ".mp4"))
+      ? `<video src="img/games/${x.slug}.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>` : "";
+    return `      <article class="game">
+        <div class="game-media">
+          <img src="img/games/${x.slug}.jpg" alt="" loading="lazy" width="640" height="400">
+          ${video}
+        </div>
+        <h3>${x.repo ? ext(GH + x.repo, x.name) : esc(x.name)}</h3>
+        <p>${esc(x[lang])}</p>
         <p class="game-tech">${esc(tech)}</p>
       </article>
-`);
+`;
+  });
   const body = `    <p class="sec-sub">${esc(g.sub)}</p>
     <div class="games">
 ${cards}    </div>`;
@@ -449,7 +528,7 @@ ${head(lang)}
 <body>
 ${header(lang, t)}
 <main id="main">
-${[hero(t), experience(lang, t), projects(t), games(lang, t), skills(lang, t), education(lang, t), contact(t)].join("\n\n")}
+${[hero(lang, t), experience(lang, t), projects(t), games(lang, t), skills(lang, t), education(lang, t), about(lang), contact(t)].join("\n\n")}
 </main>
 ${footer(t)}
 </body>

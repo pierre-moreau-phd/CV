@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pierre Moreau — ML Engineer, healthcare AI (LLMs, speech-to-text)</title>
+  <title>Pierre Moreau — PhD, ML Engineer in healthcare AI (LLMs, speech-to-text)</title>
   <meta name="description" content="ML Engineer with a PhD in computer science: 7 years of AI applied to healthcare, from model to deployed product. LLMs and speech-to-text (Whisper, RAG, fine-tuning), predictive models on real hospital data, MLOps. Amiens, France.">
   <meta name="author" content="Pierre Moreau">
   <meta name="keywords" content="Pierre Moreau, ML Engineer, machine learning engineer, healthcare AI, LLM, speech-to-text, Whisper, RAG, MLOps, Amiens">
@@ -71,16 +71,16 @@
   </script>
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://pierre-moreau-phd.github.io/CV/">
-  <meta property="og:title" content="Pierre Moreau — ML Engineer, healthcare AI (LLMs, speech-to-text)">
+  <meta property="og:title" content="Pierre Moreau — PhD, ML Engineer in healthcare AI (LLMs, speech-to-text)">
   <meta property="og:description" content="ML Engineer in healthcare AI: LLMs, speech-to-text and predictive models on real hospital data.">
   <meta property="og:image" content="https://pierre-moreau-phd.github.io/CV/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Pierre Moreau — ML Engineer, healthcare AI (LLMs, speech-to-text)">
+  <meta property="og:image:alt" content="Pierre Moreau — PhD, ML Engineer in healthcare AI (LLMs, speech-to-text)">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="fr_FR">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Pierre Moreau — ML Engineer, healthcare AI (LLMs, speech-to-text)">
+  <meta name="twitter:title" content="Pierre Moreau — PhD, ML Engineer in healthcare AI (LLMs, speech-to-text)">
   <meta name="twitter:description" content="ML Engineer in healthcare AI: LLMs, speech-to-text and predictive models on real hospital data.">
   <meta name="twitter:image" content="https://pierre-moreau-phd.github.io/CV/og-image.png">
   <meta name="theme-color" content="#0d1017">
@@ -109,18 +109,27 @@
 <section class="hero wrap">
   <div class="hero-main">
     <h1>Pierre Moreau</h1>
-    <p class="hero-title">ML Engineer in healthcare AI: LLMs, speech‑to‑text and predictive models</p>
-    <p class="hero-lede">PhD in computer science, working on AI applied to healthcare since 2019, from model to deployed product. Now a postdoc with Amiens-Picardie University Hospital, building prediction models on more than 200,000 emergency visits. Before that, AI lead for healthcare at Capgemini Engineering, managing a team of 20 people.</p>
+    <p class="hero-title"><span>PhD in computer science</span> <span>ML Engineer in healthcare AI</span></p>
+    <p class="hero-lede">LLMs, speech‑to‑text and predictive models on real hospital data: I have been working on AI applied to healthcare since 2019, from model to deployed product. Now a postdoc with Amiens-Picardie University Hospital, building prediction models on more than 200,000 emergency visits. Before that, AI lead for healthcare at Capgemini Engineering, managing a team of 20 people.</p>
     <div class="hero-actions">
       <a class="btn btn-primary" href="#contact">Get in touch</a>
       <a class="btn" href="Pierre_Moreau_CV_EN.pdf" download>Download my resume (PDF)</a>
     </div>
     <p class="hero-place">Amiens, France, remote or hybrid</p>
   </div>
-  <aside class="now" aria-labelledby="now-title">
-    <h2 id="now-title">Currently</h2>
-    <ul><li><h3>Postdoc on the RAUC project</h3><p>Predicting emergency surgery and 30-day readmission at emergency-department discharge.</p></li><li><h3>ReapIt</h3><p>A fully local strength-training app on Google Play, built with Flutter.</p></li></ul>
-  </aside>
+  <div class="hero-side">
+    <figure class="sim" data-sim data-l-gen="Generation" data-l-best="record" data-l-unit="obstacles" data-l-fast="Speed up" data-l-normal="Normal speed" data-l-reset="New population" data-l-play="Play the simulation">
+      <canvas aria-hidden="true"></canvas>
+      <figcaption>
+        <span class="sim-cap">60 agents learn to get through the obstacles by neuroevolution, live in your browser.</span>
+        <span class="sim-bar"><span class="sim-stats" data-sim-stats>Generation 1</span><button type="button" class="sim-speed" data-sim-speed hidden>Speed up</button></span>
+      </figcaption>
+    </figure>
+    <aside class="now" aria-labelledby="now-title">
+      <h2 id="now-title">Currently</h2>
+      <ul><li><h3>Postdoc on the RAUC project</h3><p>Predicting emergency surgery and 30-day readmission at emergency-department discharge.</p></li><li><h3>ReapIt</h3><p>A fully local strength-training app on Google Play, built with Flutter.</p></li></ul>
+    </aside>
+  </div>
 </section>
 
 <section class="sec wrap" id="experience" aria-labelledby="experience-title">
@@ -192,49 +201,115 @@
 <section class="sec wrap sec-wide" id="games" aria-labelledby="games-title">
   <h2 class="sec-title" id="games-title">Games learned by AI</h2>
   <div class="sec-body">
-    <p class="sec-sub">Small open-source Python projects where an agent learns to play, or a population learns to survive, from scratch.</p>
+    <p class="sec-sub">Python projects where an agent learns to play, or a population learns to survive, from scratch. Hover over a game to watch it; the linked ones are open source.</p>
     <div class="games">
       <article class="game">
-        <img src="img/games/flappy-neat.jpg" alt="" loading="lazy" width="640" height="400">
-        <h3><a href="https://github.com/pierre-moreau-phd/Flappy-NEAT" target="_blank" rel="noopener">Flappy-NEAT</a></h3>
-        <p>100 agents learn Flappy Bird from scratch through NEAT neuroevolution.</p>
-        <p class="game-tech">NEAT, Python</p>
+        <div class="game-media">
+          <img src="img/games/mario-ai.jpg" alt="" loading="lazy" width="640" height="400">
+          <video src="img/games/mario-ai.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+        </div>
+        <h3>Mario-AI</h3>
+        <p>A PPO agent learns to finish level 1-1 of Super Mario Bros. on an emulator, from the screen alone: 5 out of 5 on replay.</p>
+        <p class="game-tech">PPO, Python</p>
       </article>
       <article class="game">
-        <img src="img/games/penalty-ai.jpg" alt="" loading="lazy" width="640" height="400">
-        <h3><a href="https://github.com/pierre-moreau-phd/Penalty-AI" target="_blank" rel="noopener">Penalty-AI</a></h3>
-        <p>Shooter and keeper trained by self-play converge to the game-theoretic Nash equilibrium.</p>
-        <p class="game-tech">Self-play, RL</p>
+        <div class="game-media">
+          <img src="img/games/breakout-ai.jpg" alt="" loading="lazy" width="640" height="400">
+          <video src="img/games/breakout-ai.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+        </div>
+        <h3>Breakout-AI</h3>
+        <p>A DQN learns Breakout. With a revised reward, it digs the tunnel that sends the ball behind the wall in 40% of games.</p>
+        <p class="game-tech">DQN, PyTorch</p>
       </article>
       <article class="game">
-        <img src="img/games/football-ai.jpg" alt="" loading="lazy" width="640" height="400">
+        <div class="game-media">
+          <img src="img/games/football-ai.jpg" alt="" loading="lazy" width="640" height="400">
+          <video src="img/games/football-ai.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+        </div>
         <h3><a href="https://github.com/pierre-moreau-phd/Football-AI" target="_blank" rel="noopener">Football-AI</a></h3>
         <p>Small agents learn 1v1 and team football by reinforcement: shooting, dribbling and saves emerge on their own.</p>
         <p class="game-tech">PPO, Python</p>
       </article>
       <article class="game">
-        <img src="img/games/pacman-ai.jpg" alt="" loading="lazy" width="640" height="400">
-        <h3><a href="https://github.com/pierre-moreau-phd/Pacman-AI" target="_blank" rel="noopener">Pacman-AI</a></h3>
-        <p>A Deep Q-Network agent learns Pac-Man from the raw game state.</p>
-        <p class="game-tech">DQN, Gymnasium</p>
+        <div class="game-media">
+          <img src="img/games/tower-ai.jpg" alt="" loading="lazy" width="640" height="400">
+          <video src="img/games/tower-ai.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+        </div>
+        <h3>Tower-AI</h3>
+        <p>Four AIs fight over a board. Only the reward changes, and it shapes three personalities: settler, hunter, scavenger.</p>
+        <p class="game-tech">Neuroevolution, Python</p>
       </article>
       <article class="game">
-        <img src="img/games/spaceinvaders-ai.jpg" alt="" loading="lazy" width="640" height="400">
+        <div class="game-media">
+          <img src="img/games/penalty-ai.jpg" alt="" loading="lazy" width="640" height="400">
+          <video src="img/games/penalty-ai.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+        </div>
+        <h3><a href="https://github.com/pierre-moreau-phd/Penalty-AI" target="_blank" rel="noopener">Penalty-AI</a></h3>
+        <p>Shooter and keeper trained by self-play converge to the game-theoretic Nash equilibrium.</p>
+        <p class="game-tech">Self-play, RL</p>
+      </article>
+      <article class="game">
+        <div class="game-media">
+          <img src="img/games/flappy-neat.jpg" alt="" loading="lazy" width="640" height="400">
+          <video src="img/games/flappy-neat.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+        </div>
+        <h3><a href="https://github.com/pierre-moreau-phd/Flappy-NEAT" target="_blank" rel="noopener">Flappy-NEAT</a></h3>
+        <p>100 agents learn Flappy Bird from scratch through NEAT neuroevolution.</p>
+        <p class="game-tech">NEAT, Python</p>
+      </article>
+      <article class="game">
+        <div class="game-media">
+          <img src="img/games/spaceinvaders-ai.jpg" alt="" loading="lazy" width="640" height="400">
+          <video src="img/games/spaceinvaders-ai.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+        </div>
         <h3><a href="https://github.com/pierre-moreau-phd/SpaceInvaders-AI" target="_blank" rel="noopener">SpaceInvaders-AI</a></h3>
         <p>An RL agent plays Space Invaders while its neural network is drawn live.</p>
         <p class="game-tech">RL, NumPy</p>
       </article>
       <article class="game">
-        <img src="img/games/snake.jpg" alt="" loading="lazy" width="640" height="400">
+        <div class="game-media">
+          <img src="img/games/pacman-ai.jpg" alt="" loading="lazy" width="640" height="400">
+          <video src="img/games/pacman-ai.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+        </div>
+        <h3><a href="https://github.com/pierre-moreau-phd/Pacman-AI" target="_blank" rel="noopener">Pacman-AI</a></h3>
+        <p>A Deep Q-Network agent learns Pac-Man from the raw game state.</p>
+        <p class="game-tech">DQN, Gymnasium</p>
+      </article>
+      <article class="game">
+        <div class="game-media">
+          <img src="img/games/snake.jpg" alt="" loading="lazy" width="640" height="400">
+          <video src="img/games/snake.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+        </div>
         <h3><a href="https://github.com/pierre-moreau-phd/Snake" target="_blank" rel="noopener">Snake</a></h3>
         <p>Snake mastered by Deep Q-Learning, with several agents compared side by side.</p>
         <p class="game-tech">Deep Q-Learning</p>
       </article>
       <article class="game">
-        <img src="img/games/petri-ai.jpg" alt="" loading="lazy" width="640" height="400">
+        <div class="game-media">
+          <img src="img/games/petri-ai.jpg" alt="" loading="lazy" width="640" height="400">
+          <video src="img/games/petri-ai.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+        </div>
         <h3><a href="https://github.com/pierre-moreau-phd/Petri-AI" target="_blank" rel="noopener">Petri-AI</a></h3>
         <p>Cells driven by tiny neural networks reproduce, mutate and evolve by natural selection.</p>
         <p class="game-tech">Neuroevolution, Python</p>
+      </article>
+      <article class="game">
+        <div class="game-media">
+          <img src="img/games/agar-ai.jpg" alt="" loading="lazy" width="640" height="400">
+          <video src="img/games/agar-ai.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+        </div>
+        <h3>Agar-AI</h3>
+        <p>As in Agar.io, you eat smaller cells and eating makes you grow: an arms race makes gigantism emerge.</p>
+        <p class="game-tech">Neuroevolution, artificial life</p>
+      </article>
+      <article class="game">
+        <div class="game-media">
+          <img src="img/games/pixelwar.jpg" alt="" loading="lazy" width="640" height="400">
+          <video src="img/games/pixelwar.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+        </div>
+        <h3>PixelWar</h3>
+        <p>Two teams of three AIs repaint the screen with every shot: the coloured area is the score.</p>
+        <p class="game-tech">Neuroevolution, self-play</p>
       </article>
     </div>
   </div>
@@ -270,6 +345,15 @@
     <ul class="pubs"><li><span class="date">2023</span><span><cite>Two-branch neural network using two data types for human activity recognition</cite>, IEEE Sensors Journal</span></li><li><span class="date">2021</span><span><cite>A motion recognition technique based on linear matrix representation to improve Parkinson&#39;s disease treatments</cite>, 9th International Conference on Systems and Control (ICSC)</span></li><li><span class="date">2020</span><span><cite>A motion recognition algorithm using polytopic modeling</cite>, 7th International Conference on Control, Decision and Information Technologies (CoDIT)</span></li></ul>
     <h3 class="sub">Languages and certifications</h3>
     <p class="plain">French (native) · English (B2) · Generative AI with LLMs, DeepLearning.AI and AWS (2024) · Multimodal Search and RAG, DeepLearning.AI (2025)</p>
+  </div>
+</section>
+
+<section class="sec wrap" id="about" aria-labelledby="about-title">
+  <h2 class="sec-title" id="about-title">About me</h2>
+  <div class="sec-body">
+    <p class="about-p">What drives me is going from a real problem to a tool people actually use: understand the need, build, measure honestly, then ship. I am demanding about evaluation: protocol written before testing, confidence intervals, and I prefer a solid negative result to a fragile gain.</p>
+    <p class="about-p">I am autonomous and curious about everything. Outside work, I build apps for my own needs (ReapIt came out of my strength-training sessions) and I teach AIs to play video games for short explainer videos.</p>
+
   </div>
 </section>
 

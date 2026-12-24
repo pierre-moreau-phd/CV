@@ -2,8 +2,9 @@
   <rect width="1200" height="630" fill="#0d1017"/>
   <rect x="80" y="96" width="56" height="4" fill="#7b93ff"/>
   <text x="76" y="268" fill="#e8ebf2" font-family="'Space Grotesk',sans-serif" font-weight="600" font-size="118" letter-spacing="-4">Pierre Moreau</text>
-  <text x="80" y="346" fill="#a9b8ff" font-family="'Space Grotesk',sans-serif" font-weight="500" font-size="44">ML Engineer in healthcare AI</text>
-  <text x="80" y="410" fill="#a3acbd" font-family="'IBM Plex Sans',sans-serif" font-size="29">LLMs, speech-to-text and predictive models on real hospital data.</text>
+  <text x="80" y="338" fill="#a9b8ff" font-family="'Space Grotesk',sans-serif" font-weight="500" font-size="42">PhD in computer science</text>
+  <text x="80" y="390" fill="#a9b8ff" font-family="'Space Grotesk',sans-serif" font-weight="500" font-size="42">ML Engineer in healthcare AI</text>
+  <text x="80" y="450" fill="#a3acbd" font-family="'IBM Plex Sans',sans-serif" font-size="28">LLMs, speech-to-text and predictive models on real hospital data.</text>
   <line x1="80" y1="512" x2="1120" y2="512" stroke="rgba(226,232,245,0.14)" stroke-width="1.5"/>
   <text x="80" y="558" fill="#828b9e" font-family="'IBM Plex Sans',sans-serif" font-size="24">Amiens, France · remote or hybrid</text>
   <text x="1120" y="558" fill="#828b9e" font-family="'IBM Plex Sans',sans-serif" font-size="24" text-anchor="end">pierre-moreau-phd.github.io/CV</text>
