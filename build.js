@@ -22,7 +22,7 @@ const list = (arr, fn) => arr.map(fn).join("");
 /* ============================================================
    SEO (par langue) — repris de l'ancien site
    ============================================================ */
-const SITE = "https://pierremoreau.myddns.me";
+const SITE = "https://pierre-moreau-phd.github.io/CV";
 const COMMON = {
   email: "moreau.p.02@gmail.com",
   telephone: "+33611805832",

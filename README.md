@@ -5,7 +5,7 @@ Design éditorial sombre, bilingue EN/FR, 100 % statique.
 
 ## 🌐 En ligne
 
-**[pierremoreau.myddns.me](https://pierremoreau.myddns.me)** (GitHub Pages, domaine via `CNAME`)
+**[pierre-moreau-phd.github.io/CV](https://pierre-moreau-phd.github.io/CV/)** (GitHub Pages)
 
 ## Architecture
 
