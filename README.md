@@ -13,8 +13,16 @@ Le site est généré à partir d'une **source unique** : `build.js`.
 Tout le contenu (EN + FR) et les métadonnées SEO y sont centralisés ;
 `node build.js` régénère les deux pages statiques.
 
+Le **CV PDF** (FR + EN) a sa propre source, `cv.js`, lue par `build.js` :
+`node build.js --pdf` écrit `cv/cv-fr.html` et `cv/cv-en.html`, puis les imprime avec
+Chrome headless en `Pierre_Moreau_CV_FR.pdf` et `Pierre_Moreau_CV_EN.pdf` (liens du site).
+Chemin de Chrome modifiable par la variable `CHROME`.
+
 ```
 build.js          # SOURCE UNIQUE : contenu bilingue (objet CONTENT) + SEO → génère les pages
+cv.js             # contenu du CV PDF (FR + EN) + gabarit d'impression
+cv/               # cv-fr.html, cv-en.html (générés) + fonts/ (TTF statiques, licence OFL)
+Pierre_Moreau_CV_FR.pdf / _EN.pdf   # générés par `node build.js --pdf`
 index.html        # EN  (généré, ne pas éditer à la main)
 index-fr.html     # FR  (généré, ne pas éditer à la main)
 styles.css        # design (variables CSS + classes), thème sombre
@@ -22,7 +30,6 @@ script.js         # interactions vanilla : reveal au scroll, compteurs, scroll-s
 favicon.svg/.ico  # favicon (monogramme « P »)
 apple-touch-icon.png  # icône iOS (180×180)
 og-image.png      # image Open Graph / Twitter (source : og-image.svg)
-CNAME             # domaine personnalisé
 sitemap.xml / robots.txt
 ```
 
@@ -38,6 +45,13 @@ sitemap.xml / robots.txt
 
 Couleurs, typographies et espacements sont des variables CSS en tête de `styles.css`
 (`:root { --bg, --accent, --tx, --disp, --mono, ... }`).
+
+### Règles du CV PDF (lisible par les logiciels de tri)
+
+Une colonne, vrai texte, pas de pointillés ni de flèches, pas de césure, ligatures coupées,
+polices **TTF statiques** auto-hébergées (une police variable s'embarque en Type 3 et sort mal
+du PDF). Vérifier après chaque modification : `pdffonts` (tout en CID TrueType),
+`pdftotext` (texte dans l'ordre), et que chaque PDF tient en 2 pages.
 
 ## Fonctionnalités
 
@@ -60,4 +74,4 @@ python3 -m http.server 8000   # puis http://localhost:8000
 ## Déploiement
 
 GitHub Pages sert directement les fichiers statiques du dépôt.
-Après modification : `node build.js`, puis commit + push sur `main`.
+Après modification : `node build.js --pdf`, puis commit + push sur `main`.

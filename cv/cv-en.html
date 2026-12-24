@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pierre Moreau - Resume</title>
+<meta name="author" content="Pierre Moreau">
+<meta name="robots" content="noindex">
+<style>
+  @font-face { font-family: 'IBM Plex Sans'; font-weight: 400; font-style: normal; src: url(fonts/IBMPlexSans-Regular.ttf) format('truetype'); }
+  @font-face { font-family: 'IBM Plex Sans'; font-weight: 400; font-style: italic; src: url(fonts/IBMPlexSans-Italic.ttf) format('truetype'); }
+  @font-face { font-family: 'IBM Plex Sans'; font-weight: 500; font-style: normal; src: url(fonts/IBMPlexSans-Medium.ttf) format('truetype'); }
+  @font-face { font-family: 'IBM Plex Sans'; font-weight: 600; font-style: normal; src: url(fonts/IBMPlexSans-SemiBold.ttf) format('truetype'); }
+  @font-face { font-family: 'IBM Plex Mono'; font-weight: 400; font-style: normal; src: url(fonts/IBMPlexMono-Regular.ttf) format('truetype'); }
+  @font-face { font-family: 'Space Grotesk'; font-weight: 600; font-style: normal; src: url(fonts/SpaceGrotesk-SemiBold.ttf) format('truetype'); }
+  @page { size: A4; margin: 13mm 15mm 12mm; }
+  :root {
+    --ink: #161a22; --dim: #4b5563; --mute: #6b7280;
+    --accent: #3451d1; --rule: #d3d8e2;
+    --sans: 'IBM Plex Sans', sans-serif;
+    --disp: 'Space Grotesk', 'IBM Plex Sans', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; color: var(--ink); font-family: var(--sans); font-size: 10pt; line-height: 1.42;
+    font-variant-ligatures: none; hyphens: manual; }
+  @media screen { body { max-width: 180mm; margin: 12mm auto; padding: 0 6mm; } }
+  a { color: inherit; text-decoration: none; }
+  a.lien { color: var(--accent); white-space: nowrap; }
+  p, ul { margin: 0; }
+  header { padding-bottom: 9pt; border-bottom: 2pt solid var(--accent); margin-bottom: 2pt; }
+  h1 { font-family: var(--disp); font-weight: 600; font-size: 23pt; line-height: 1; letter-spacing: -0.01em; margin: 0 0 4pt; }
+  .titre { font-weight: 500; font-size: 10.6pt; color: var(--accent); margin-bottom: 5pt; }
+  .contact { font-size: 8.8pt; color: var(--dim); line-height: 1.5; }
+  .contact span { white-space: nowrap; }
+  .contact span + span::before { content: "·"; margin: 0 5pt; color: var(--mute); }
+  section { margin-top: 11pt; }
+  h2 { display: flex; align-items: center; gap: 7pt; margin: 0 0 5pt; font-family: var(--disp); font-weight: 600;
+    font-size: 9.4pt; letter-spacing: 0.09em; text-transform: uppercase; color: var(--accent); break-after: avoid; }
+  h2::after { content: ""; flex: 1; border-top: 1px solid var(--rule); }
+  dl.comp { display: grid; grid-template-columns: 112pt 1fr; column-gap: 10pt; row-gap: 2pt; margin: 0; }
+  dl.comp dt { font-weight: 600; }
+  dl.comp dd { margin: 0; }
+  .entree + .entree { margin-top: 6.5pt; }
+  .tete { display: grid; grid-template-columns: 1fr auto; column-gap: 12pt; align-items: baseline; break-after: avoid; }
+  .tete b { font-weight: 600; }
+  .org { font-weight: 500; }
+  .lieu { color: var(--dim); }
+  .date { font-family: var(--mono); font-size: 8.4pt; color: var(--dim); white-space: nowrap; }
+  .entree p { margin-top: 1.5pt; }
+  ul { padding-left: 11pt; margin-top: 2pt; }
+  li { padding-left: 1pt; break-inside: avoid; }
+  li + li { margin-top: 1.2pt; }
+  li::marker { color: var(--accent); font-size: 0.85em; }
+  .revue { color: var(--dim); font-style: italic; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Pierre Moreau</h1>
+  <div class="titre">ML Engineer · Healthcare AI, LLMs and speech-to-text · PhD in Computer Science</div>
+  <div class="contact">
+    <span>Amiens, France · remote or hybrid</span> <span><a href="mailto:moreau.p.02@gmail.com">moreau.p.02@gmail.com</a></span> <span>+33 6 11 80 58 32</span>
+  </div>
+  <div class="contact">
+    <span><a href="https://www.linkedin.com/in/pierre-moreau-phd">linkedin.com/in/pierre-moreau-phd</a></span> <span><a href="https://github.com/pierre-moreau-phd">github.com/pierre-moreau-phd</a></span> <span><a href="https://pierre-moreau-phd.github.io/CV/">pierre-moreau-phd.github.io/CV</a></span>
+  </div>
+</header>
+
+<section>
+  <h2>Summary</h2>
+  <p>ML Engineer with a PhD in computer science and 7 years of AI applied to healthcare (since 2019), from model to deployed product. LLMs and speech-to-text (Whisper, RAG, fine-tuning), predictive models on real hospital data, production deployment (APIs, Docker, CI, MLflow). Managed a team of 20 people at Capgemini Engineering.</p>
+</section>
+
+<section>
+  <h2>Skills</h2>
+  <dl class="comp">
+    <dt>Languages</dt><dd>Python, SQL, TypeScript, Dart, Bash</dd>
+    <dt>Machine Learning</dt><dd>PyTorch, scikit-learn, XGBoost, CatBoost, Optuna, TabPFN, Hugging Face Transformers, TensorFlow</dd>
+    <dt>LLMs and generative AI</dt><dd>Fine-tuning (PEFT, LoRA), RAG (LangChain), agents (Claude, MCP), Whisper (speech-to-text), OCR, prompting</dd>
+    <dt>MLOps and deployment</dt><dd>MLflow, Docker, CI (GitHub Actions, GitLab CI), REST APIs, AWS (basics), Linux, testing (pytest)</dd>
+    <dt>Data and vision</dt><dd>Pandas, NumPy, SciPy; segmentation (UNetR, SwinUNet), OpenCV; PCA, Dynamic Time Warping</dd>
+    <dt>Full-stack and mobile</dt><dd>Django, FastAPI, Next.js / React, Flutter, PostgreSQL</dd>
+    <dt>Responsible AI</dt><dd>Explainability (SHAP, LIME), fairness, calibration, GDPR and EU AI Act</dd>
+  </dl>
+</section>
+
+<section>
+  <h2>Professional Experience</h2>
+  <div class="entree">
+    <div class="tete"><div><b>Postdoctoral Researcher, AI for Healthcare</b> · <span class="org">University of Picardie Jules Verne</span> <span class="lieu">· Amiens</span></div><div class="date">Sep 2025 – present</div></div>
+    <p>RAUC project (enhanced recovery for emergency surgery) with Amiens-Picardie University Hospital: in charge of the AI work package on patient forecasting and triage.</p>
+    <ul>
+      <li>Built prediction models at emergency-department discharge for emergency surgery and 30-day readmission, on more than 200,000 visits (pseudonymised health data: vital signs, lab results, prescriptions, free-text notes).</li>
+      <li>Designed a complete Python pipeline on an isolated (air-gapped) hospital server: preprocessing of 13 tables, label construction, temporal splits, leakage checks, more than 600 tests (pytest).</li>
+      <li>Model comparison: XGBoost, CatBoost (Optuna), tabular foundation models (TabPFN, TabICL), clinical language models (Bio_ClinicalBERT, Clinical-Longformer) on MIMIC-IV and MIMIC-IV-Note.</li>
+      <li>Reliable evaluation: protocols fixed before testing, patient-level confidence intervals, recall at a fixed alert budget, calibration, subgroup fairness, recall guarantees (conformal prediction).</li>
+      <li>Data protection: synthetic data and k-anonymisation to work outside the hospital; Python package with a prediction API; results presented to project leadership.</li>
+    </ul>
+  </div>
+  <div class="entree">
+    <div class="tete"><div><b>AI and Data Science Lead, Healthcare</b> · <span class="org">Capgemini Engineering</span> <span class="lieu">· Paris</span></div><div class="date">Mar 2024 – May 2025</div></div>
+    <ul>
+      <li>Managed a team of 20 people (AI researchers, data scientists, clinicians); project management.</li>
+      <li>Led a multimodal medical-assistant demonstrator: voice dictation is transcribed by Whisper, then an LLM generates structured clinical documents (reports, summaries).</li>
+      <li>Fine-tuned Whisper for medical transcription, and LLMs (OpenAI, Mistral; Hugging Face, PEFT) for clinical summaries.</li>
+      <li>Developed a multimodal RAG pipeline (LangChain) on structured and unstructured medical data.</li>
+      <li>NLP pipelines: OCR of blood-test reports and automatic keyword extraction to enrich metadata.</li>
+      <li>Applied research on placenta segmentation (UNetR, SwinUNet) to improve accuracy in prenatal imaging.</li>
+    </ul>
+  </div>
+  <div class="entree">
+    <div class="tete"><div><b>PhD in AI (R&amp;D), then Teaching Fellow</b> · <span class="org">University of Picardie Jules Verne</span> <span class="lieu">· Amiens</span></div><div class="date">Sep 2019 – Aug 2023</div></div>
+    <ul>
+      <li>Human motion analysis with Amiens University Hospital: built a motion database, feature selection (PCA, Dynamic Time Warping, genetic algorithms).</li>
+      <li>Deep learning modelling (RNN, LSTM, CNN, residual networks) and SVM; interpretable biomechanical representation.</li>
+    </ul>
+  </div>
+  <div class="entree">
+    <div class="tete"><div><b>Software Developer (apprenticeship, then full-time)</b> · <span class="org">LV Informatique</span> <span class="lieu">· Amiens</span></div><div class="date">Sep 2017 – Sep 2019</div></div>
+    <ul>
+      <li>Custom ERP development (WinDev): business processes (accounting, purchasing, sales, inventory, after-sales), SQL database administration, customer support.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Projects</h2>
+  <div class="entree">
+    <div class="tete"><div><b>ReapIt, strength-training app</b> · <span class="org">personal product</span></div><div class="date">2025 – present</div></div>
+    <p>Flutter app published on Google Play: fully local (no server), in-app Premium purchase (Google Play Billing), more than 3,500 automated tests, continuous integration (GitHub Actions).</p>
+  </div>
+  <div class="entree">
+    <div class="tete"><div><b>Medic, prescriptions generated by an AI agent</b> · <span class="org">proof of concept</span></div><div class="date">2026</div></div>
+    <p>Structured prescriptions generated from voice dictation (whisper.cpp) by a Claude agent driving an MCP tool server: regulated forms, access control (RBAC) and interaction checks; Next.js, TypeScript, Prisma; mock data.</p>
+  </div>
+  <div class="entree">
+    <div class="tete"><div><b>Solis, ERP with an AI assistant</b> · <span class="org">independent product</span></div><div class="date">2024 – 2026</div></div>
+    <p>Designed and built alone: Django REST, Next.js, Docker; Claude API assistant, voice transcription (Whisper), OCR, e-invoicing (Factur-X), Stripe payments.</p>
+  </div>
+  <div class="entree">
+    <div class="tete"><div><b>Games learned by AI</b> · <span class="org">open source, Python</span></div><div class="date">2024 – 2025</div></div>
+    <p>Neuroevolution (NEAT) and reinforcement learning (PPO, DQN, self-play): <a class="lien" href="https://github.com/pierre-moreau-phd/Flappy-NEAT">Flappy-NEAT</a> · <a class="lien" href="https://github.com/pierre-moreau-phd/Penalty-AI">Penalty-AI</a> · <a class="lien" href="https://github.com/pierre-moreau-phd/Football-AI">Football-AI</a> · <a class="lien" href="https://github.com/pierre-moreau-phd/Pacman-AI">Pacman-AI</a> · <a class="lien" href="https://github.com/pierre-moreau-phd/SpaceInvaders-AI">SpaceInvaders-AI</a> · <a class="lien" href="https://github.com/pierre-moreau-phd/Snake">Snake</a> · <a class="lien" href="https://github.com/pierre-moreau-phd/Petri-AI">Petri-AI</a></p>
+  </div>
+</section>
+
+<section>
+  <h2>Education</h2>
+  <div class="entree">
+    <div class="tete"><div><b>PhD in Computer Science, Artificial Intelligence</b> · <span class="org">University of Picardie Jules Verne</span></div><div class="date">2019 – 2023</div></div>
+  </div>
+  <div class="entree">
+    <div class="tete"><div><b>Master's and Bachelor's degrees in MIAGE</b> (business IT) · <span class="org">University of Picardie Jules Verne</span></div><div class="date">2014 – 2019</div></div>
+  </div>
+</section>
+
+<section>
+  <h2>Publications</h2>
+  <p>Two-branch neural network using two data types for human activity recognition · <span class="revue">IEEE Sensors Journal, 2023</span></p>
+  <p>Two conference papers on motion recognition · <span class="revue">ICSC 2021, CoDIT 2020</span></p>
+</section>
+
+<section>
+  <h2>Languages and Certifications</h2>
+  <p>French (native) · English (B2) · Generative AI with LLMs, DeepLearning.AI and AWS (2024) · Multimodal Search and RAG, DeepLearning.AI (2025)</p>
+</section>
+
+</body>
+</html>

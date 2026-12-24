@@ -2,6 +2,7 @@
    build.js — source unique du site.
    Édite CONTENT / SEO ci-dessous puis lance :  node build.js
    → régénère index.html (EN) et index-fr.html (FR),
+     + le CV (cv.js) en cv/cv-*.html ; avec --pdf, les deux PDF,
    pages 100 % statiques (bon pour le SEO, fonctionne sans JS).
    Design : styles.css   |   Interactions : script.js
    ============================================================ */
@@ -117,14 +118,14 @@ const CONTENT = {
     metrics: [
       { value: "5", target: 5, label: "research papers" },
       { value: "9+", target: 9, label: "years shipping software" },
-      { value: "3", target: 3, label: "products shipped" },
+      { value: "3", target: 3, label: "products built" },
       { value: "7", target: 7, label: "open-source AI projects" },
     ],
     about: {
       num: "01", title: "About",
       lead: [
         "I'm an AI & Machine Learning engineer with a PhD in computer science (Nov 2023), specialised in healthcare. My doctoral research, run with Amiens University Hospital, focused on motion analysis with AI — applied notably to Parkinson's disease.",
-        "I'm currently a post-doctoral researcher at the University of Picardie Jules Verne on the RAUC project: an optimised care pathway for digestive surgical emergencies, using AI to predict post-operative complications. Before that, I led the AI & Data Science workstream at Capgemini Engineering on a generative-AI medical assistant, coordinating a team of 15–20.",
+        "I'm currently a post-doctoral researcher at the University of Picardie Jules Verne on the RAUC project with Amiens University Hospital, in charge of the AI work on patient forecasting and triage: predicting emergency surgery and 30-day readmission at emergency-department discharge. Before that, I led the AI & Data Science workstream at Capgemini Engineering on a generative-AI medical assistant, managing a team of 20.",
         "In parallel I build practical AI products for healthcare and small businesses, with deep expertise in LLM systems, multimodal RAG, computer vision (medical imaging), explainable AI and production ML.",
       ],
       facts: [
@@ -134,19 +135,19 @@ const CONTENT = {
         { k: "GitHub", v: "pierre-moreau-phd" },
         { k: "Languages", v: "French (native) · English (B2)" },
       ],
-      nowTitle: "Currently", nowUpdated: "upd. May 2026",
+      nowTitle: "Currently", nowUpdated: "upd. Dec 2026",
       now: [
-        { tag: "research", title: "Post-doc RAUC · UPJV", desc: "Predicting post-operative complications for digestive surgical emergencies, with Amiens University Hospital." },
-        { tag: "product", title: "Solis — AI ERP for SMBs", desc: "An AI ERP for artisans & small firms: quotes, invoices, e-invoicing, voice dictation (Whisper), OCR." },
+        { tag: "research", title: "Post-doc RAUC · UPJV", desc: "Predicting emergency surgery and 30-day readmission at emergency-department discharge, with Amiens University Hospital." },
+        { tag: "product", title: "ReapIt — strength-training app", desc: "A fully local Flutter app on Google Play: no server, no account, a single Premium purchase." },
       ],
     },
     work: {
-      num: "02", title: "Selected work", subtitle: "Products & applications — in use or in active development.",
+      num: "02", title: "Selected work", subtitle: "Products & applications I designed and built.",
       items: [
-        { no: "01", kind: "Product · in dev", year: "2024 →", name: "Solis — AI-powered ERP", desc: "Full-stack ERP for French artisans & small businesses, in late-stage development: quotes, invoices, credit notes, deposits, e-invoicing (Factur-X), Stripe billing, OCR scanning, voice dictation (Whisper) and a conversational AI assistant. GDPR audit, in-house 'Atelier' design system.", tags: ["Django", "Next.js 15", "Claude API", "Whisper", "Stripe", "Factur-X"], href: "https://noovate.ddns.net/", hrefLabel: "Live demo" },
-        { no: "02", kind: "POC · archived", year: "2026", name: "Medic — AI-assisted prescriptions (Claude + MCP)", desc: "Healthcare POC generating structured French medical prescriptions from voice dictation (local whisper.cpp) via a Claude agent driving an MCP tool server — regulated PERFADOM / OAH home-care forms, RBAC and drug-interaction checks. 100% synthetic data; archived — it led to Ordo, a narrower, market-focused successor.", tags: ["Claude + MCP", "AI agent", "whisper.cpp", "Next.js 15", "Docker"] },
-        { no: "03", kind: "Tool · in real use", year: "2024", name: "Vesta — radiology planning", desc: "Web app I built for a radiologist at Amiens University Hospital to generate the department's monthly schedule — 5 specialties, 6-week rotation, manual locks with automatic regeneration. Fully client-side (React + Vite), persisted in localStorage.", tags: ["React", "Vite", "TypeScript", "Real-world use"], href: "https://pierre-moreau-phd.github.io/Vesta/", hrefLabel: "Live demo" },
-        { no: "04", kind: "Product · closed beta", year: "2025", name: "ReapIt — strength-training app", desc: "Cross-platform Flutter app with a Supabase back-end: offline-first logging (Drift/SQLite) with cloud sync, real-time shared sessions, and a rule-based weekly progression engine. In closed beta on Google Play — AI-assisted plan generation on the roadmap.", tags: ["Flutter", "Supabase", "Realtime", "Offline-first", "Google Play"] },
+        { no: "01", kind: "Product · Google Play", year: "2025 →", name: "ReapIt — strength-training app", desc: "Flutter app published on Google Play, fully local: no server, no account, data stays on the phone. In-app Premium purchase (Google Play Billing), more than 3,500 automated tests and continuous integration (GitHub Actions).", tags: ["Flutter", "Dart", "Offline-first", "Play Billing", "GitHub Actions"] },
+        { no: "02", kind: "POC · archived", year: "2026", name: "Medic — AI-assisted prescriptions (Claude + MCP)", desc: "Healthcare POC generating structured French medical prescriptions from voice dictation (local whisper.cpp) via a Claude agent driving an MCP tool server — regulated PERFADOM / OAH home-care forms, RBAC and drug-interaction checks. 100% synthetic data; archived.", tags: ["Claude + MCP", "AI agent", "whisper.cpp", "Next.js 15", "Docker"] },
+        { no: "03", kind: "Product · archived", year: "2024 – 2026", name: "Solis — AI-powered ERP", desc: "Full-stack ERP for French artisans & small businesses, designed and built alone: quotes, invoices, credit notes, deposits, e-invoicing (Factur-X), Stripe billing, OCR scanning, voice dictation (Whisper) and a conversational AI assistant. GDPR audit, in-house 'Atelier' design system. No longer online.", tags: ["Django", "Next.js 15", "Claude API", "Whisper", "Stripe", "Factur-X"] },
+        { no: "04", kind: "Personal project", year: "2024", name: "Vesta — radiology planning", desc: "Web app that generates a radiology department's monthly schedule — 5 specialties, 6-week rotation, manual locks with automatic regeneration. Fully client-side (React + Vite), persisted in localStorage.", tags: ["React", "Vite", "TypeScript"], href: "https://pierre-moreau-phd.github.io/Vesta/", hrefLabel: "Live demo" },
       ],
       labsTitle: "Games & artificial life, learned by AI",
       labsSub: "Small open-source experiments — Python code where an agent learns to play or evolve from scratch.",
@@ -163,8 +164,8 @@ const CONTENT = {
     experience: {
       num: "03", title: "Experience",
       items: [
-        { date: "09/2025 — present", role: "Post-Doctoral Researcher in AI", org: "University of Picardie Jules Verne — Amiens", bullets: ["Project RAUC: optimised care pathway for digestive surgical emergencies, integrating AI and e-health", "Predicting post-operative complications from clinical data", "Partnership with Amiens University Hospital (CHU)"] },
-        { date: "03/2024 — 05/2025", role: "Data & AI Engineer — AI & Data Science Lead, Healthcare", org: "Capgemini Engineering — Paris", bullets: ["Led design and development of a GenAI medical-assistant demonstrator with multimodal workflows", "NLP pipelines: OCR for blood-test analysis, Whisper speech-to-text, automated keyword extraction", "Fine-tuned LLMs (OpenAI, Mistral) with PEFT / LoRA for clinical summarisation and transcription", "Built a multimodal RAG pipeline with LangChain over structured and unstructured medical data", "Applied research on placenta segmentation with Transformers (UNetR, SwinUNet)", "Coordinated researchers, data scientists and clinicians (team of 15–20)"] },
+        { date: "09/2025 — present", role: "Post-Doctoral Researcher in AI", org: "University of Picardie Jules Verne — Amiens", bullets: ["RAUC project with Amiens University Hospital: in charge of the AI work package on patient forecasting and triage", "Prediction models at emergency-department discharge (emergency surgery, 30-day readmission) on more than 200,000 visits", "Air-gapped Python pipeline (13 tables, 600+ tests); XGBoost, CatBoost, TabPFN and clinical language models; reliable evaluation (calibration, fairness, conformal prediction)"] },
+        { date: "03/2024 — 05/2025", role: "Data & AI Engineer — AI & Data Science Lead, Healthcare", org: "Capgemini Engineering — Paris", bullets: ["Led design and development of a GenAI medical-assistant demonstrator with multimodal workflows", "NLP pipelines: OCR for blood-test analysis, Whisper speech-to-text, automated keyword extraction", "Fine-tuned Whisper for medical transcription, and LLMs (OpenAI, Mistral) with PEFT / LoRA for clinical summarisation", "Built a multimodal RAG pipeline with LangChain over structured and unstructured medical data", "Applied research on placenta segmentation with Transformers (UNetR, SwinUNet)", "Managed a team of 20 researchers, data scientists and clinicians"] },
         { date: "2022 — 2023", role: "Teaching & Research Associate (ATER)", org: "University of Picardie Jules Verne — Amiens", bullets: ["Lectures and labs for undergraduates (PHP, Bash, C, advanced programming)", "Course design on machine-learning fundamentals"] },
         { date: "2019 — 2023", role: "PhD — Human Movement Modeling & Analysis", org: "UPJV & Amiens University Hospital", bullets: ["Built a comprehensive human-motion database for quantitative analysis and model training", "Data analysis with PCA, Dynamic Time Warping and correlation", "Genetic algorithms for parameter tuning and feature selection", "Deep-learning models (RNN, LSTM, CNN, residual nets) and SVM for classification", "Interpretable biomechanical representations via matrix-based dynamic models", "PhD defended November 2023"] },
         { date: "2017 — 2019", role: "Software Engineer (apprenticeship → full-time)", org: "LV Informatique — Amiens", bullets: ["Developed and maintained the Lynéade / Lynéa2 ERP (WinDev): accounting, purchasing, sales, inventory, after-sales", "SQL database administration and performance tuning", "Customer-driven delivery — direct foundation for my current ERP (Solis)"] },
@@ -236,14 +237,14 @@ const CONTENT = {
     metrics: [
       { value: "5", target: 5, label: "articles de recherche" },
       { value: "9+", target: 9, label: "ans à livrer du logiciel" },
-      { value: "3", target: 3, label: "produits livrés" },
+      { value: "3", target: 3, label: "produits conçus" },
       { value: "7", target: 7, label: "projets IA open source" },
     ],
     about: {
       num: "01", title: "À propos",
       lead: [
         "Je suis ingénieur en IA & Machine Learning, docteur en informatique (nov. 2023), spécialisé en santé. Ma thèse, menée avec le CHU d'Amiens, portait sur l'analyse du mouvement par IA — appliquée notamment à la maladie de Parkinson.",
-        "Je suis actuellement post-doctorant à l'Université de Picardie Jules Verne sur le projet RAUC : un parcours de soins optimisé pour les urgences chirurgicales digestives, avec de l'IA pour prédire les complications post-opératoires. Auparavant, j'ai dirigé le pôle IA & Data Science Santé chez Capgemini Engineering sur un assistant médical par IA générative, en coordonnant une équipe de 15 à 20 personnes.",
+        "Je suis actuellement post-doctorant à l'Université de Picardie Jules Verne sur le projet RAUC avec le CHU d'Amiens, responsable du volet IA « prévision et triage des patients » : prédire le passage au bloc en urgence et la réhospitalisation à 30 jours dès la sortie des urgences. Auparavant, j'ai dirigé le pôle IA & Data Science Santé chez Capgemini Engineering sur un assistant médical par IA générative, en encadrant une équipe de 20 personnes.",
         "En parallèle, je conçois des produits IA concrets pour la santé et les TPE, avec une expertise solide en systèmes LLM, RAG multimodal, vision par ordinateur (imagerie médicale), IA explicable et ML en production.",
       ],
       facts: [
@@ -253,19 +254,19 @@ const CONTENT = {
         { k: "GitHub", v: "pierre-moreau-phd" },
         { k: "Langues", v: "Français (natif) · Anglais (B2)" },
       ],
-      nowTitle: "En ce moment", nowUpdated: "maj mai 2026",
+      nowTitle: "En ce moment", nowUpdated: "maj déc. 2026",
       now: [
-        { tag: "recherche", title: "Post-doc RAUC · UPJV", desc: "Prédiction des complications post-opératoires pour les urgences chirurgicales digestives, avec le CHU d'Amiens." },
-        { tag: "produit", title: "Solis — ERP IA pour TPE", desc: "Un ERP IA pour artisans & TPE : devis, factures, facturation électronique, dictée vocale (Whisper), OCR." },
+        { tag: "recherche", title: "Post-doc RAUC · UPJV", desc: "Prédiction du passage au bloc en urgence et de la réhospitalisation à 30 jours dès la sortie des urgences, avec le CHU d'Amiens." },
+        { tag: "produit", title: "ReapIt — appli de musculation", desc: "Une appli Flutter 100 % locale sur Google Play : aucun serveur, aucun compte, un seul achat Premium." },
       ],
     },
     work: {
-      num: "02", title: "Réalisations", subtitle: "Produits & applications — en usage ou en développement actif.",
+      num: "02", title: "Réalisations", subtitle: "Produits & applications que j'ai conçus et développés.",
       items: [
-        { no: "01", kind: "Produit · en dev", year: "2024 →", name: "Solis — ERP propulsé par l'IA", desc: "ERP full-stack pour artisans & TPE français, en développement avancé : devis, factures, avoirs, acomptes, facturation électronique (Factur-X), abonnements Stripe, OCR, dictée vocale (Whisper) et assistant IA conversationnel. Audit RGPD, design system « Atelier » maison.", tags: ["Django", "Next.js 15", "Claude API", "Whisper", "Stripe", "Factur-X"], href: "https://noovate.ddns.net/", hrefLabel: "Démo live" },
-        { no: "02", kind: "POC · archivé", year: "2026", name: "Medic — ordonnances assistées par IA (Claude + MCP)", desc: "POC santé générant des ordonnances françaises structurées à partir d'une dictée vocale (whisper.cpp local) via un agent Claude pilotant un serveur d'outils MCP — formulaires réglementés PERFADOM / OAH, RBAC et contrôle d'interactions. Données 100 % fictives ; archivé — a débouché sur Ordo, une version recentrée et orientée marché.", tags: ["Claude + MCP", "Agent IA", "whisper.cpp", "Next.js 15", "Docker"] },
-        { no: "03", kind: "Outil · en usage réel", year: "2024", name: "Vesta — planning radiologie", desc: "Application web réalisée pour un radiologue du CHU d'Amiens afin de générer le planning mensuel du service — 5 spécialités, rotation sur 6 semaines, verrous manuels avec régénération automatique. 100 % côté client (React + Vite), persisté en localStorage.", tags: ["React", "Vite", "TypeScript", "Usage réel"], href: "https://pierre-moreau-phd.github.io/Vesta/", hrefLabel: "Démo live" },
-        { no: "04", kind: "Produit · bêta fermée", year: "2025", name: "ReapIt — appli de musculation", desc: "Appli Flutter multiplateforme avec backend Supabase : suivi de séances offline-first (Drift/SQLite) + sync cloud, séances partagées en temps réel, et moteur de progression hebdomadaire algorithmique. En bêta fermée sur Google Play — génération de programmes par IA prévue.", tags: ["Flutter", "Supabase", "Temps réel", "Offline-first", "Google Play"] },
+        { no: "01", kind: "Produit · Google Play", year: "2025 →", name: "ReapIt — appli de musculation", desc: "Appli Flutter publiée sur Google Play, 100 % locale : aucun serveur, aucun compte, les données restent sur le téléphone. Achat Premium intégré (Google Play Billing), plus de 3 500 tests automatisés et intégration continue (GitHub Actions).", tags: ["Flutter", "Dart", "Offline-first", "Play Billing", "GitHub Actions"] },
+        { no: "02", kind: "POC · archivé", year: "2026", name: "Medic — ordonnances assistées par IA (Claude + MCP)", desc: "POC santé générant des ordonnances françaises structurées à partir d'une dictée vocale (whisper.cpp local) via un agent Claude pilotant un serveur d'outils MCP — formulaires réglementés PERFADOM / OAH, RBAC et contrôle d'interactions. Données 100 % fictives ; archivé.", tags: ["Claude + MCP", "Agent IA", "whisper.cpp", "Next.js 15", "Docker"] },
+        { no: "03", kind: "Produit · archivé", year: "2024 – 2026", name: "Solis — ERP propulsé par l'IA", desc: "ERP full-stack pour artisans & TPE français, conçu et développé seul : devis, factures, avoirs, acomptes, facturation électronique (Factur-X), abonnements Stripe, OCR, dictée vocale (Whisper) et assistant IA conversationnel. Audit RGPD, design system « Atelier » maison. N'est plus en ligne.", tags: ["Django", "Next.js 15", "Claude API", "Whisper", "Stripe", "Factur-X"] },
+        { no: "04", kind: "Projet personnel", year: "2024", name: "Vesta — planning radiologie", desc: "Application web qui génère le planning mensuel d'un service de radiologie — 5 spécialités, rotation sur 6 semaines, verrous manuels avec régénération automatique. 100 % côté client (React + Vite), persisté en localStorage.", tags: ["React", "Vite", "TypeScript"], href: "https://pierre-moreau-phd.github.io/Vesta/", hrefLabel: "Démo live" },
       ],
       labsTitle: "Jeux & vie artificielle, appris par l'IA",
       labsSub: "Petites expérimentations open source — du code Python où un agent apprend à jouer ou à évoluer de zéro.",
@@ -282,8 +283,8 @@ const CONTENT = {
     experience: {
       num: "03", title: "Expérience",
       items: [
-        { date: "09/2025 — en cours", role: "Post-Doctorant en IA", org: "Université de Picardie Jules Verne — Amiens", bullets: ["Projet RAUC : parcours de soins optimisé pour les urgences chirurgicales digestives, intégrant IA et e-santé", "Prédiction des complications post-opératoires à partir de données cliniques", "Partenariat avec le CHU d'Amiens"] },
-        { date: "03/2024 — 05/2025", role: "Ingénieur Data & IA — Responsable IA & Data Science Santé", org: "Capgemini Engineering — Paris", bullets: ["Direction de la conception et du développement d'un démonstrateur d'assistant médical par IA générative, workflows multimodaux", "Pipelines NLP : OCR pour analyses sanguines, transcription Whisper, extraction de mots-clés", "Fine-tuning de LLM (OpenAI, Mistral) avec PEFT / LoRA pour résumés cliniques et transcription", "Pipeline RAG multimodal avec LangChain sur données médicales structurées et non structurées", "Recherche appliquée sur la segmentation du placenta (UNetR, SwinUNet)", "Coordination chercheurs, data scientists et cliniciens (équipe de 15–20)"] },
+        { date: "09/2025 — en cours", role: "Post-Doctorant en IA", org: "Université de Picardie Jules Verne — Amiens", bullets: ["Projet RAUC avec le CHU Amiens-Picardie : responsable du volet IA « prévision et triage des patients »", "Modèles de prédiction à la sortie des urgences (passage au bloc en urgence, réhospitalisation à 30 jours) sur plus de 200 000 passages", "Pipeline Python sur serveur hospitalier isolé (13 tables, plus de 600 tests) ; XGBoost, CatBoost, TabPFN et modèles de langue cliniques ; évaluation fiable (calibration, équité, conformal prediction)"] },
+        { date: "03/2024 — 05/2025", role: "Ingénieur Data & IA — Responsable IA & Data Science Santé", org: "Capgemini Engineering — Paris", bullets: ["Direction de la conception et du développement d'un démonstrateur d'assistant médical par IA générative, workflows multimodaux", "Pipelines NLP : OCR pour analyses sanguines, transcription Whisper, extraction de mots-clés", "Fine-tuning de Whisper pour la transcription médicale, et de LLM (OpenAI, Mistral) avec PEFT / LoRA pour les résumés cliniques", "Pipeline RAG multimodal avec LangChain sur données médicales structurées et non structurées", "Recherche appliquée sur la segmentation du placenta (UNetR, SwinUNet)", "Encadrement d'une équipe de 20 personnes (chercheurs, data scientists, cliniciens)"] },
         { date: "2022 — 2023", role: "ATER — Attaché Temporaire d'Enseignement et de Recherche", org: "Université de Picardie Jules Verne — Amiens", bullets: ["TD et TP pour étudiants de licence (PHP, Bash, C, programmation avancée)", "Conception de cours sur les fondamentaux du machine learning"] },
         { date: "2019 — 2023", role: "Thèse — Modélisation et Analyse du Mouvement Humain", org: "UPJV & CHU d'Amiens", bullets: ["Création d'une base de données de mouvements humains pour l'analyse quantitative et l'entraînement de modèles", "Analyse : ACP, Dynamic Time Warping (DTW), corrélation", "Algorithmes génétiques pour le réglage de paramètres et la sélection de features", "Modèles de deep learning (RNN, LSTM, CNN, réseaux résiduels) et SVM", "Représentations biomécaniques interprétables via modèles dynamiques matriciels", "Thèse soutenue en novembre 2023"] },
         { date: "2017 — 2019", role: "Développeur (alternance → CDD)", org: "LV Informatique — Amiens", bullets: ["Développement et maintenance de l'ERP Lynéade / Lynéa2 (WinDev) : compta, achats, ventes, inventaire, SAV", "Administration base SQL et optimisation des performances", "Développement piloté client — fondement direct de mon ERP actuel (Solis)"] },
@@ -678,4 +679,20 @@ const out = [
 for (const { file, lang } of out) {
   fs.writeFileSync(path.join(__dirname, file), page(lang), "utf8");
   console.log("écrit", file, "(" + lang + ")");
+}
+
+/* ---------- CV PDF (source : cv.js) ---------- */
+const { cvHtml } = require("./cv.js");
+const CHROME = process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+for (const lang of ["fr", "en"]) {
+  const html = path.join(__dirname, "cv", `cv-${lang}.html`);
+  fs.writeFileSync(html, cvHtml(lang), "utf8");
+  console.log("écrit", path.relative(__dirname, html));
+  if (!process.argv.includes("--pdf")) continue;
+  const pdf = path.join(__dirname, `Pierre_Moreau_CV_${lang.toUpperCase()}.pdf`);
+  require("child_process").execFileSync(CHROME, [
+    "--headless=new", "--disable-gpu", "--no-pdf-header-footer", "--export-tagged-pdf",
+    "--virtual-time-budget=8000", `--print-to-pdf=${pdf}`, "file://" + html,
+  ], { stdio: "ignore" });
+  console.log("écrit", path.basename(pdf));
 }
