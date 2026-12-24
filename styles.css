@@ -3,8 +3,8 @@
    Space Grotesk (titres), IBM Plex Sans (texte), IBM Plex Mono (dates).
    ============================================================ */
 :root {
-  --bg: #0d1017;
-  --bg-raise: #141925;
+  --bg: #121726;
+  --bg-raise: #1a2133;
   --line: rgba(226, 232, 245, .1);
   --line-2: rgba(226, 232, 245, .2);
   --tx: #e8ebf2;
@@ -48,7 +48,7 @@ a:hover { text-decoration-color: currentColor; }
 /* ---------- barre du haut ---------- */
 .top {
   position: sticky; top: 0; z-index: 10;
-  background: rgba(13, 16, 23, .86);
+  background: rgba(18, 23, 38, .86);
   backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line);
 }
@@ -85,6 +85,16 @@ a:hover { text-decoration-color: currentColor; }
 .btn-small { padding: 7px 13px; font-size: .88rem; }
 
 /* ---------- en-tête de page ---------- */
+/* Fond de l'en-tête : un quadrillage de points très léger, comme du papier millimétré, qui s'efface en descendant. */
+main { position: relative; }
+main::before {
+  content: ""; position: absolute; inset: 0 0 auto; height: 980px; pointer-events: none;
+  background-image: radial-gradient(rgba(169, 184, 255, .14) 1px, transparent 1.3px);
+  background-size: 26px 26px; background-position: center top;
+  -webkit-mask-image: linear-gradient(to bottom, #000 35%, transparent);
+  mask-image: linear-gradient(to bottom, #000 35%, transparent);
+}
+main > * { position: relative; }
 .hero {
   display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 72px; align-items: end;
   padding-top: 112px; padding-bottom: 96px;

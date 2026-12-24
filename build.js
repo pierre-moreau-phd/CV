@@ -365,7 +365,7 @@ ${jsonLd(s)}
   <meta name="twitter:title" content="${esc(s.title)}">
   <meta name="twitter:description" content="${esc(s.ogDesc)}">
   <meta name="twitter:image" content="${COMMON.image}">
-  <meta name="theme-color" content="#0d1017">
+  <meta name="theme-color" content="#121726">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
