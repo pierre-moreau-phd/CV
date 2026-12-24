@@ -1,7 +1,7 @@
 # Pierre Moreau — Site CV / portfolio
 
-Portfolio personnel de Pierre Moreau (Docteur en Machine Learning, Ingénieur IA Santé).
-Design éditorial sombre, bilingue EN/FR, 100 % statique.
+Site CV de Pierre Moreau (ML Engineer, IA santé, docteur en informatique).
+Thème sombre, une colonne de lecture, bilingue EN/FR, 100 % statique.
 
 ## 🌐 En ligne
 
@@ -26,7 +26,7 @@ Pierre_Moreau_CV_FR.pdf / _EN.pdf   # générés par `node build.js --pdf`
 index.html        # EN  (généré, ne pas éditer à la main)
 index-fr.html     # FR  (généré, ne pas éditer à la main)
 styles.css        # design (variables CSS + classes), thème sombre
-script.js         # interactions vanilla : reveal au scroll, compteurs, scroll-spy
+script.js         # surligne dans la barre du haut la section en cours (facultatif)
 favicon.svg/.ico  # favicon (monogramme « P »)
 apple-touch-icon.png  # icône iOS (180×180)
 og-image.png      # image Open Graph / Twitter (source : og-image.svg)
@@ -35,7 +35,8 @@ sitemap.xml / robots.txt
 
 ### Modifier le contenu
 
-1. Éditer l'objet `CONTENT` (et si besoin `SEO`) dans **`build.js`**.
+1. Expérience, compétences, formation, langues : **`cv.js`** (communs au site et au PDF).
+   Le reste (en-tête, projets, jeux, contact, SEO) : `CONTENT` / `SEO` dans **`build.js`**.
 2. Lancer `node build.js` → régénère `index.html` et `index-fr.html`.
 3. Committer les fichiers générés.
 
@@ -60,8 +61,11 @@ du PDF). Vérifier après chaque modification : `pdffonts` (tout en CID TrueType
 - **SEO complet** : `canonical`, alternates `hreflang`, Schema.org `Person`, Open Graph, Twitter Cards.
 - **Sans dépendance JS externe** : interactions en JavaScript vanilla (aucune librairie).
   Le site reste lisible sans JavaScript (contenu servi en HTML statique).
-- **Responsive** et **accessible** (respect de `prefers-reduced-motion`, styles d'impression).
-- **Polices** : Space Grotesk (titres), IBM Plex Sans (texte), IBM Plex Mono (labels) via Google Fonts.
+- **Responsive** et **accessible** : lien d'évitement, focus clavier visible, aucune animation
+  imposée, styles d'impression.
+- **Polices** : Space Grotesk (titres), IBM Plex Sans (texte), IBM Plex Mono (dates seulement),
+  via Google Fonts sur le site, en TTF locales pour le PDF.
+- **Image d'aperçu** : `og-image.svg` → `og-image.png` (rendu Chrome avec les polices de `cv/fonts`).
 
 ## Développement local
 

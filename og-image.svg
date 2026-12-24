@@ -1,74 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" font-family="'Space Grotesk','Helvetica Neue',Arial,sans-serif">
-  <defs>
-    <radialGradient id="glow" cx="88%" cy="8%" r="60%">
-      <stop offset="0" stop-color="#5b7cff" stop-opacity="0.20"/>
-      <stop offset="1" stop-color="#5b7cff" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="hair" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#5b7cff"/>
-      <stop offset="0.55" stop-color="#9db0ff"/>
-      <stop offset="1" stop-color="#9db0ff" stop-opacity="0"/>
-    </linearGradient>
-    <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse">
-      <path d="M64 0H0V64" fill="none" stroke="#ffffff" stroke-opacity="0.055" stroke-width="1"/>
-    </pattern>
-    <radialGradient id="gridfade" cx="60%" cy="20%" r="70%">
-      <stop offset="0" stop-color="#fff" stop-opacity="1"/>
-      <stop offset="0.78" stop-color="#fff" stop-opacity="0"/>
-    </radialGradient>
-    <mask id="gm"><rect width="1200" height="630" fill="url(#gridfade)"/></mask>
-  </defs>
-
-  <!-- background -->
-  <rect width="1200" height="630" fill="#0a0c10"/>
-  <rect width="1200" height="630" fill="url(#grid)" mask="url(#gm)"/>
-  <rect width="1200" height="630" fill="url(#glow)"/>
-  <rect x="0" y="0" width="1200" height="4" fill="url(#hair)"/>
-
-  <!-- status -->
-  <g transform="translate(80,110)">
-    <circle cx="6" cy="-6" r="6" fill="#39d98a"/>
-    <text x="26" y="0" fill="#9db0ff" font-family="'IBM Plex Mono',monospace" font-size="19" font-weight="500" letter-spacing="3" style="text-transform:uppercase">AMIENS, FRANCE · OPEN TO COLLABORATIONS</text>
-  </g>
-
-  <!-- name -->
-  <text x="76" y="272" fill="#ffffff" font-size="118" font-weight="700" letter-spacing="-4">Pierre Moreau</text>
-
-  <!-- role -->
-  <text x="80" y="330" fill="#e9ecf3" font-size="38" font-weight="500" letter-spacing="-0.3">Computer-science PhD <tspan fill="#9db0ff">·</tspan> Healthcare AI Engineer</text>
-
-  <!-- tagline -->
-  <text x="80" y="392" fill="#9aa4b6" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="25">AI researcher specialised in machine learning &amp; healthcare — LLM/RAG</text>
-  <text x="80" y="426" fill="#9aa4b6" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="25">systems, medical imaging and generative AI.</text>
-
-  <!-- chips -->
-  <g transform="translate(80,486)" font-family="'IBM Plex Mono',monospace" font-size="19">
-    <g>
-      <rect width="176" height="46" rx="12" fill="#ffffff" fill-opacity="0.03" stroke="#ffffff" stroke-opacity="0.09"/>
-      <text x="20" y="30" fill="#ffffff" font-family="'Space Grotesk',sans-serif" font-weight="600" font-size="22">5</text>
-      <text x="42" y="30" fill="#9aa4b6">publications</text>
-    </g>
-    <g transform="translate(192,0)">
-      <rect width="184" height="46" rx="12" fill="#ffffff" fill-opacity="0.03" stroke="#ffffff" stroke-opacity="0.09"/>
-      <text x="20" y="30" fill="#ffffff" font-family="'Space Grotesk',sans-serif" font-weight="600" font-size="22">9+</text>
-      <text x="52" y="30" fill="#9aa4b6">yrs software</text>
-    </g>
-    <g transform="translate(392,0)">
-      <rect width="150" height="46" rx="12" fill="#ffffff" fill-opacity="0.03" stroke="#ffffff" stroke-opacity="0.09"/>
-      <text x="20" y="30" fill="#ffffff" font-family="'Space Grotesk',sans-serif" font-weight="600" font-size="22">PhD</text>
-      <text x="66" y="30" fill="#9aa4b6">2023</text>
-    </g>
-    <g transform="translate(558,0)">
-      <rect width="176" height="46" rx="12" fill="#ffffff" fill-opacity="0.03" stroke="#ffffff" stroke-opacity="0.09"/>
-      <text x="20" y="30" fill="#ffffff" font-family="'Space Grotesk',sans-serif" font-weight="600" font-size="22">3</text>
-      <text x="42" y="30" fill="#9aa4b6">AI products</text>
-    </g>
-  </g>
-
-  <!-- footer -->
-  <g transform="translate(80,586)">
-    <circle cx="6" cy="-5" r="6" fill="#5b7cff"/>
-    <text x="26" y="0" fill="#e9ecf3" font-size="21" font-weight="600">Pierre Moreau</text>
-  </g>
-  <text x="1120" y="586" fill="#606a7e" font-family="'IBM Plex Mono',monospace" font-size="19" text-anchor="end">pierre-moreau-phd.github.io/CV</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#0d1017"/>
+  <rect x="80" y="96" width="56" height="4" fill="#7b93ff"/>
+  <text x="76" y="268" fill="#e8ebf2" font-family="'Space Grotesk',sans-serif" font-weight="600" font-size="118" letter-spacing="-4">Pierre Moreau</text>
+  <text x="80" y="346" fill="#a9b8ff" font-family="'Space Grotesk',sans-serif" font-weight="500" font-size="44">ML Engineer in healthcare AI</text>
+  <text x="80" y="410" fill="#a3acbd" font-family="'IBM Plex Sans',sans-serif" font-size="29">LLMs, speech-to-text and predictive models on real hospital data.</text>
+  <line x1="80" y1="512" x2="1120" y2="512" stroke="rgba(226,232,245,0.14)" stroke-width="1.5"/>
+  <text x="80" y="558" fill="#828b9e" font-family="'IBM Plex Sans',sans-serif" font-size="24">Amiens, France · remote or hybrid</text>
+  <text x="1120" y="558" fill="#828b9e" font-family="'IBM Plex Sans',sans-serif" font-size="24" text-anchor="end">pierre-moreau-phd.github.io/CV</text>
 </svg>
