@@ -121,6 +121,7 @@ a:hover { text-decoration-color: currentColor; }
 .entry-list li::marker { color: var(--accent); }
 .entry-tech { margin-top: 10px; color: var(--tx-mute); font-size: .9rem; }
 .entry-link { margin-top: 8px; font-size: .95rem; }
+.entry-link a + a { margin-left: 1.25rem; }
 
 /* jeux : l'image au-dessus, le texte en dessous, lisible */
 .games { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 36px 28px; }

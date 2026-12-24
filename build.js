@@ -168,6 +168,11 @@ const CONTENT = {
           tech: "Claude, MCP, whisper.cpp, Next.js, TypeScript, Prisma, Docker", href: "https://github.com/pierre-moreau-phd/medic-demo", hrefLabel: "Code on GitHub",
         },
         {
+          name: "Dernier Cercle, a 3D battle royale in the browser", status: "Personal project", year: "2026",
+          desc: "Six squads of three, with bot enemies and allies, four heroes with abilities, first- or third-person view. Built by directing AI agents (Claude Code): scoping, plan, 107 automated tests, in-browser test bench and independent review.",
+          tech: "three.js, JavaScript, Claude Code", href: "https://pierre-moreau-phd.github.io/Dernier-Cercle-3D/", hrefLabel: "Play in the browser", href2: "https://github.com/pierre-moreau-phd/Dernier-Cercle-3D", hrefLabel2: "Code on GitHub",
+        },
+        {
           name: "Solis, ERP with an AI assistant", status: "Independent product, stopped", year: "2024 – 2026",
           desc: "ERP for French artisans and small businesses, designed and built alone: quotes, invoices, e-invoicing (Factur-X), Stripe payments, OCR, voice dictation (Whisper) and a conversational assistant. No longer online.",
           tech: "Django REST, Next.js, Docker, Claude API, Whisper, Stripe",
@@ -234,6 +239,11 @@ const CONTENT = {
           name: "Medic, ordonnances rédigées par un agent IA", status: "Preuve de concept, archivée", year: "2026",
           desc: "Ordonnances structurées générées depuis une dictée vocale (whisper.cpp en local) par un agent Claude qui pilote un serveur d'outils MCP : formulaires réglementés (PERFADOM, OAH), contrôle des droits (RBAC) et des interactions. Données fictives uniquement.",
           tech: "Claude, MCP, whisper.cpp, Next.js, TypeScript, Prisma, Docker", href: "https://github.com/pierre-moreau-phd/medic-demo", hrefLabel: "Code sur GitHub",
+        },
+        {
+          name: "Dernier Cercle, battle royale 3D dans le navigateur", status: "Projet personnel", year: "2026",
+          desc: "Six escouades de trois, dont les adversaires et les alliés sont des bots, quatre héros à capacités, vue à la première ou à la troisième personne. Développé en pilotant des agents IA (Claude Code) : cadrage, plan, 107 tests automatisés, banc d'essai dans le navigateur et relecture indépendante.",
+          tech: "three.js, JavaScript, Claude Code", href: "https://pierre-moreau-phd.github.io/Dernier-Cercle-3D/", hrefLabel: "Jouer dans le navigateur", href2: "https://github.com/pierre-moreau-phd/Dernier-Cercle-3D", hrefLabel2: "Code sur GitHub",
         },
         {
           name: "Solis, ERP avec assistant IA", status: "Produit indépendant, arrêté", year: "2024 – 2026",
@@ -450,7 +460,7 @@ function projects(t) {
       <p class="entry-org">${esc(p.status)}</p>
       <p class="entry-intro">${esc(p.desc)}</p>
       <p class="entry-tech">${esc(p.tech)}</p>
-      ${p.href ? `<p class="entry-link">${ext(p.href, p.hrefLabel)}</p>` : ""}
+      ${p.href ? `<p class="entry-link">${ext(p.href, p.hrefLabel)}${p.href2 ? ` ${ext(p.href2, p.hrefLabel2)}` : ""}</p>` : ""}
     </article>
 `);
   return section("projects", t.projects.title, body);
