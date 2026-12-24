@@ -21,7 +21,7 @@ const LIENS = [
   { label: "github.com/pierre-moreau-phd", href: "https://github.com/pierre-moreau-phd" },
   { label: "pierre-moreau-phd.github.io/CV", href: "https://pierre-moreau-phd.github.io/CV/" },
 ];
-const EMAIL = "moreau.p.02@gmail.com";
+const EMAIL = "pierre.moreau.phd@gmail.com";
 const JEUX = ["Flappy-NEAT", "Penalty-AI", "Football-AI", "Pacman-AI", "SpaceInvaders-AI", "Snake", "Petri-AI"].map(
   (n) => ({ label: n, href: "https://github.com/pierre-moreau-phd/" + n })
 );

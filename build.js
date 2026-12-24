@@ -29,7 +29,7 @@ const ext = (href, label) => `<a href="${esc(href)}" target="_blank" rel="noopen
    ============================================================ */
 const SITE = "https://pierre-moreau-phd.github.io/CV";
 const COMMON = {
-  email: "moreau.p.02@gmail.com",
+  email: "pierre.moreau.phd@gmail.com",
   telephone: "+33611805832",
   image: SITE + "/og-image.png",
   sameAs: ["https://www.linkedin.com/in/pierre-moreau-phd/", "https://github.com/pierre-moreau-phd"],
