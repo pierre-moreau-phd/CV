@@ -380,14 +380,16 @@ ${jsonLd(s)}
    <body>
    ============================================================ */
 function header(lang, t) {
-  const other = lang === "en" ? { href: "index-fr.html", code: "fr", label: "Français" } : { href: "index.html", code: "en", label: "English" };
   return `<a class="skip" href="#main">${esc(t.ui.skip)}</a>
 <header class="top" id="top">
   <nav class="nav wrap">
     <a href="#top" class="brand">Pierre Moreau</a>
     <div class="nav-links">${list(t.nav, (n) => `<a href="#${n.id}" data-nav="${n.id}">${esc(n.label)}</a>`)}</div>
     <div class="nav-tools">
-      <a class="lang" href="${other.href}" hreflang="${other.code}" lang="${other.code}">${other.label}</a>
+      <div class="lang-switch" role="group" aria-label="${esc(t.ui.lang)}">
+        <a href="index-fr.html" hreflang="fr" lang="fr" title="Français"${lang === "fr" ? ' aria-current="page"' : ""}>FR</a>
+        <a href="index.html" hreflang="en" lang="en" title="English"${lang === "en" ? ' aria-current="page"' : ""}>EN</a>
+      </div>
       <a class="btn btn-small" href="${esc(t.ui.cvHref)}" download>${esc(t.ui.cv)}</a>
     </div>
   </nav>
