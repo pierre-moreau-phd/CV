@@ -93,7 +93,7 @@ const GH = "https://github.com/pierre-moreau-phd/";
 // Jeux appris par l'IA. repo = nom du dépôt GitHub public (sinon pas de lien).
 // Chaque jeu a une image (img/games/<slug>.jpg) et une boucle muette de 6 s (<slug>.mp4).
 const GAMES = [
-  { slug: "mario-ai", name: "Mario-AI", tech: "PPO, Python",
+  { slug: "mario-ai", name: "Mario-AI", repo: "Mario-AI", tech: "PPO, Python",
     en: "A PPO agent learns to finish level 1-1 of Super Mario Bros. on an emulator, from the screen alone: 5 out of 5 on replay.",
     fr: "Une IA (PPO) apprend à finir le niveau 1-1 de Super Mario Bros. sur émulateur, à partir de l'écran seul : 5 réussites sur 5 au rejeu." },
   { slug: "breakout-ai", name: "Breakout-AI", tech: "DQN, PyTorch",
@@ -165,7 +165,7 @@ const CONTENT = {
         {
           name: "Medic, prescriptions written by an AI agent", status: "Proof of concept, archived", year: "2026",
           desc: "Structured French prescriptions generated from voice dictation (local whisper.cpp) by a Claude agent driving an MCP tool server: regulated home-care forms, access control (RBAC) and interaction checks. Mock data only.",
-          tech: "Claude, MCP, whisper.cpp, Next.js, TypeScript, Prisma, Docker",
+          tech: "Claude, MCP, whisper.cpp, Next.js, TypeScript, Prisma, Docker", href: "https://github.com/pierre-moreau-phd/medic-demo", hrefLabel: "Code on GitHub",
         },
         {
           name: "Solis, ERP with an AI assistant", status: "Independent product, stopped", year: "2024 – 2026",
@@ -233,7 +233,7 @@ const CONTENT = {
         {
           name: "Medic, ordonnances rédigées par un agent IA", status: "Preuve de concept, archivée", year: "2026",
           desc: "Ordonnances structurées générées depuis une dictée vocale (whisper.cpp en local) par un agent Claude qui pilote un serveur d'outils MCP : formulaires réglementés (PERFADOM, OAH), contrôle des droits (RBAC) et des interactions. Données fictives uniquement.",
-          tech: "Claude, MCP, whisper.cpp, Next.js, TypeScript, Prisma, Docker",
+          tech: "Claude, MCP, whisper.cpp, Next.js, TypeScript, Prisma, Docker", href: "https://github.com/pierre-moreau-phd/medic-demo", hrefLabel: "Code sur GitHub",
         },
         {
           name: "Solis, ERP avec assistant IA", status: "Produit indépendant, arrêté", year: "2024 – 2026",
