@@ -205,6 +205,126 @@ const CV = {
   },
 };
 
+/* ---------- version courte (une page) ----------
+   Ne fait que resserrer CV : rien ici qui ne soit déjà dit plus haut.
+   experience[i] remplace intro et bullets de CV[lang].experience[i]. */
+const COURT = {
+  fr: {
+    profile:
+      "ML Engineer et docteur en informatique, 7 ans d'IA appliquée à la santé, du modèle au produit déployé : LLM et speech-to-text (Whisper, RAG, fine-tuning), modèles prédictifs sur données hospitalières réelles, mise en production. Encadrement d'une équipe de 20 personnes chez Capgemini Engineering.",
+    skills: [
+      ["Machine Learning", "Python, SQL, PyTorch, scikit-learn, XGBoost, CatBoost, TabPFN, Hugging Face Transformers"],
+      ["LLM et IA générative", "Fine-tuning (PEFT, LoRA), RAG (LangChain), agents (Claude, MCP), Whisper, OCR"],
+      ["MLOps et déploiement", "MLflow, Docker, CI (GitHub Actions, GitLab CI), API REST, AWS (bases), Linux, pytest"],
+      ["Full-stack et mobile", "TypeScript, Django, FastAPI, Next.js / React, Flutter, PostgreSQL"],
+      ["IA responsable", "Explicabilité (SHAP, LIME), équité, calibration, RGPD et AI Act"],
+    ],
+    experience: [
+      {
+        intro: "Projet RAUC avec le CHU Amiens-Picardie : responsable du volet IA « prévision et triage des patients ».",
+        bullets: [
+          "Modèles de prédiction à la sortie des urgences (bloc en urgence, réhospitalisation à 30 jours) sur plus de 200 000 passages : constantes, biologie, prescriptions, textes libres.",
+          "Pipeline Python complet sur serveur hospitalier isolé (air-gapped) : 13 tables, contrôles anti-fuite, plus de 600 tests.",
+          "XGBoost, CatBoost, TabPFN, modèles de langue cliniques ; protocoles fixés avant les tests, intervalles de confiance, calibration, équité, conformal prediction.",
+        ],
+      },
+      {
+        bullets: [
+          "Encadrement d'une équipe de 20 personnes (chercheurs IA, data scientists, cliniciens).",
+          "Assistant médical : dictée transcrite par Whisper (fine-tuné), puis documents cliniques générés par un LLM (PEFT).",
+          "Pipeline RAG multimodal (LangChain), OCR d'analyses sanguines, segmentation du placenta (UNetR, SwinUNet).",
+        ],
+      },
+      {
+        bullets: [
+          "Analyse du mouvement humain avec le CHU d'Amiens : base de mouvements, deep learning (LSTM, CNN), sélection de features.",
+        ],
+      },
+      { bullets: ["ERP sur mesure (WinDev), bases SQL, support client."] },
+    ],
+    projects: [
+      {
+        name: "ReapIt, application de musculation", kind: "produit personnel", date: "2025 – présent",
+        text: "Application Flutter publiée sur Google Play : 100 % locale, achat Premium intégré, plus de 3 500 tests automatisés.",
+      },
+      {
+        name: "Medic, ordonnances générées par un agent IA", kind: "preuve de concept", date: "2026",
+        text: "Agent Claude qui pilote un serveur d'outils MCP pour rédiger des ordonnances depuis une dictée vocale ; Next.js, TypeScript.",
+      },
+      {
+        name: "Jeux appris par l'IA", kind: "open source, Python", date: "2024 – 2025",
+        text: "Neuro-évolution (NEAT) et apprentissage par renforcement (PPO, DQN, self-play), code sur GitHub.",
+      },
+    ],
+    publications: [
+      { title: "Two-branch neural network using two data types for human activity recognition", venue: "IEEE Sensors Journal, 2023, et deux articles de conférence (ICSC 2021, CoDIT 2020)" },
+    ],
+    languages: "Français (langue maternelle) · Anglais (B2) · DeepLearning.AI : Generative AI with LLMs (2024), Multimodal Search and RAG (2025)",
+  },
+  en: {
+    profile:
+      "ML Engineer with a PhD in computer science and 7 years of AI applied to healthcare, from model to deployed product: LLMs and speech-to-text (Whisper, RAG, fine-tuning), predictive models on real hospital data, production deployment. Managed a team of 20 people at Capgemini Engineering.",
+    skills: [
+      ["Machine Learning", "Python, SQL, PyTorch, scikit-learn, XGBoost, CatBoost, TabPFN, Hugging Face Transformers"],
+      ["LLMs and generative AI", "Fine-tuning (PEFT, LoRA), RAG (LangChain), agents (Claude, MCP), Whisper, OCR"],
+      ["MLOps and deployment", "MLflow, Docker, CI (GitHub Actions, GitLab CI), REST APIs, AWS (basics), Linux, pytest"],
+      ["Full-stack and mobile", "TypeScript, Django, FastAPI, Next.js / React, Flutter, PostgreSQL"],
+      ["Responsible AI", "Explainability (SHAP, LIME), fairness, calibration, GDPR and EU AI Act"],
+    ],
+    experience: [
+      {
+        intro: "RAUC project with Amiens-Picardie University Hospital: in charge of the AI work package on patient forecasting and triage.",
+        bullets: [
+          "Prediction models at emergency-department discharge (emergency surgery, 30-day readmission) on more than 200,000 visits: vital signs, lab results, prescriptions, free-text notes.",
+          "Complete Python pipeline on an isolated (air-gapped) hospital server: 13 tables, leakage checks, more than 600 tests.",
+          "XGBoost, CatBoost, TabPFN, clinical language models; protocols fixed before testing, confidence intervals, calibration, fairness, conformal prediction.",
+        ],
+      },
+      {
+        bullets: [
+          "Managed a team of 20 people (AI researchers, data scientists, clinicians).",
+          "Medical assistant: dictation transcribed by Whisper (fine-tuned), then clinical documents generated by an LLM (PEFT).",
+          "Multimodal RAG pipeline (LangChain), OCR of blood-test reports, placenta segmentation (UNetR, SwinUNet).",
+        ],
+      },
+      {
+        bullets: [
+          "Human motion analysis with Amiens University Hospital: motion database, deep learning (LSTM, CNN), feature selection.",
+        ],
+      },
+      { bullets: ["Custom ERP development (WinDev), SQL databases, customer support."] },
+    ],
+    projects: [
+      {
+        name: "ReapIt, strength-training app", kind: "personal product", date: "2025 – present",
+        text: "Flutter app published on Google Play: fully local, in-app Premium purchase, more than 3,500 automated tests.",
+      },
+      {
+        name: "Medic, prescriptions generated by an AI agent", kind: "proof of concept", date: "2026",
+        text: "Claude agent driving an MCP tool server to draft prescriptions from voice dictation; Next.js, TypeScript.",
+      },
+      {
+        name: "Games learned by AI", kind: "open source, Python", date: "2024 – 2025",
+        text: "Neuroevolution (NEAT) and reinforcement learning (PPO, DQN, self-play), code on GitHub.",
+      },
+    ],
+    publications: [
+      { title: "Two-branch neural network using two data types for human activity recognition", venue: "IEEE Sensors Journal, 2023, plus two conference papers (ICSC 2021, CoDIT 2020)" },
+    ],
+    languages: "French (native) · English (B2) · DeepLearning.AI: Generative AI with LLMs (2024), Multimodal Search and RAG (2025)",
+  },
+};
+
+function cvDe(lang, court) {
+  const c = CV[lang];
+  if (!court) return c;
+  const k = COURT[lang];
+  return {
+    ...c, ...k,
+    experience: c.experience.map((e, i) => ({ ...e, intro: k.experience[i].intro, bullets: k.experience[i].bullets })),
+  };
+}
+
 /* ---------- gabarit ---------- */
 const POLICES = [
   ["IBM Plex Sans", 400, "normal", "IBMPlexSans-Regular"],
@@ -258,15 +378,22 @@ const CSS = `${POLICES}
   li { padding-left: 1pt; break-inside: avoid; }
   li + li { margin-top: 1.2pt; }
   li::marker { color: var(--accent); font-size: 0.85em; }
-  .revue { color: var(--dim); font-style: italic; }`;
+  .revue { color: var(--dim); font-style: italic; }
+  .court section { margin-top: 8pt; }
+  .court .entree + .entree { margin-top: 4.5pt; }
+  body.court { font-size: 9.3pt; line-height: 1.36; }
+  .court header { padding-bottom: 7pt; }
+  .court h1 { font-size: 21pt; }
+  .court h2 { margin-bottom: 3.5pt; }
+  .court li + li { margin-top: 0.6pt; }`;
 
 const lien = (l) => `<a class="lien" href="${esc(l.href)}">${esc(l.label)}</a>`;
 const section = (titre, corps) => `<section>\n  <h2>${esc(titre)}</h2>\n${corps}\n</section>`;
 const tete = (gauche, date) =>
   `    <div class="tete"><div>${gauche}</div><div class="date">${esc(date)}</div></div>`;
 
-function cvHtml(lang) {
-  const c = CV[lang];
+function cvHtml(lang, court = false) {
+  const c = cvDe(lang, court);
   const L = c.labels;
   // Espaces entre les <span> : sans point de coupure, Chrome rétrécit toute la page.
   const contact1 = [esc(c.place), `<a href="mailto:${EMAIL}">${EMAIL}</a>`, esc(c.phone)];
@@ -321,10 +448,10 @@ function cvHtml(lang) {
 <meta name="author" content="Pierre Moreau">
 <meta name="robots" content="noindex">
 <style>
-${CSS}
+${CSS}${court ? "\n  @page { margin: 10mm 13mm 9mm; }" : ""}
 </style>
 </head>
-<body>
+<body${court ? ' class="court"' : ""}>
 
 ${body}
 

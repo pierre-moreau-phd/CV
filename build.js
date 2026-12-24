@@ -141,7 +141,7 @@ const CONTENT = {
     ],
     ui: {
       skip: "Skip to content", lang: "Language", cv: "Resume (PDF)", cvHref: "Pierre_Moreau_CV_EN.pdf",
-      cvLong: "Download my resume (PDF)", contact: "Get in touch", now: "Currently", top: "Back to top",
+      cvLong: "Download my resume (PDF)", cvCourt: "One-page version (PDF)", cvCourtHref: "Pierre_Moreau_CV_EN_1page.pdf", contact: "Get in touch", now: "Currently", top: "Back to top",
     },
     hero: {
       title: ["PhD in computer science", "ML Engineer in healthcare AI"],
@@ -214,7 +214,7 @@ const CONTENT = {
     ],
     ui: {
       skip: "Aller au contenu", lang: "Langue", cv: "CV (PDF)", cvHref: "Pierre_Moreau_CV_FR.pdf",
-      cvLong: "Télécharger mon CV (PDF)", contact: "Me contacter", now: "En ce moment", top: "Haut de page",
+      cvLong: "Télécharger mon CV (PDF)", cvCourt: "Version une page (PDF)", cvCourtHref: "Pierre_Moreau_CV_FR_1page.pdf", contact: "Me contacter", now: "En ce moment", top: "Haut de page",
     },
     hero: {
       title: ["Docteur en informatique", "ML Engineer en IA santé"],
@@ -404,6 +404,7 @@ function hero(lang, t) {
     <div class="hero-actions">
       <a class="btn btn-primary" href="#contact">${esc(t.ui.contact)}</a>
       <a class="btn" href="${esc(t.ui.cvHref)}" download>${esc(t.ui.cvLong)}</a>
+      <a class="lien-court" href="${esc(t.ui.cvCourtHref)}" download>${esc(t.ui.cvCourt)}</a>
     </div>
     <p class="hero-place">${esc(h.place)}</p>
   </div>
@@ -558,15 +559,19 @@ for (const { file, lang } of out) {
 
 /* ---------- CV PDF (source : cv.js) ---------- */
 const CHROME = process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
-for (const lang of ["fr", "en"]) {
-  const html = path.join(__dirname, "cv", `cv-${lang}.html`);
-  fs.writeFileSync(html, cvHtml(lang), "utf8");
+for (const [lang, court] of [["fr", false], ["en", false], ["fr", true], ["en", true]]) {
+  const suffixe = court ? "-court" : "";
+  const html = path.join(__dirname, "cv", `cv-${lang}${suffixe}.html`);
+  fs.writeFileSync(html, cvHtml(lang, court), "utf8");
   console.log("écrit", path.relative(__dirname, html));
   if (!process.argv.includes("--pdf")) continue;
-  const pdf = path.join(__dirname, `Pierre_Moreau_CV_${lang.toUpperCase()}.pdf`);
+  const pdf = path.join(__dirname, `Pierre_Moreau_CV_${lang.toUpperCase()}${court ? "_1page" : ""}.pdf`);
   require("child_process").execFileSync(CHROME, [
     "--headless=new", "--disable-gpu", "--no-pdf-header-footer", "--export-tagged-pdf",
     "--virtual-time-budget=8000", `--print-to-pdf=${pdf}`, "file://" + html,
   ], { stdio: "ignore" });
-  console.log("écrit", path.basename(pdf));
+  let pages = "?";
+  try { pages = require("child_process").execFileSync("pdfinfo", [pdf]).toString().match(/Pages:\s+(\d+)/)[1]; } catch {}
+  console.log("écrit", path.basename(pdf), `(${pages} p.)`);
+  if (court && pages !== "?" && pages !== "1") console.warn("  ⚠ la version courte dépasse une page");
 }

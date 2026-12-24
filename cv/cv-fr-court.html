@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pierre Moreau - CV</title>
+<meta name="author" content="Pierre Moreau">
+<meta name="robots" content="noindex">
+<style>
+  @font-face { font-family: 'IBM Plex Sans'; font-weight: 400; font-style: normal; src: url(fonts/IBMPlexSans-Regular.ttf) format('truetype'); }
+  @font-face { font-family: 'IBM Plex Sans'; font-weight: 400; font-style: italic; src: url(fonts/IBMPlexSans-Italic.ttf) format('truetype'); }
+  @font-face { font-family: 'IBM Plex Sans'; font-weight: 500; font-style: normal; src: url(fonts/IBMPlexSans-Medium.ttf) format('truetype'); }
+  @font-face { font-family: 'IBM Plex Sans'; font-weight: 600; font-style: normal; src: url(fonts/IBMPlexSans-SemiBold.ttf) format('truetype'); }
+  @font-face { font-family: 'IBM Plex Mono'; font-weight: 400; font-style: normal; src: url(fonts/IBMPlexMono-Regular.ttf) format('truetype'); }
+  @font-face { font-family: 'Space Grotesk'; font-weight: 600; font-style: normal; src: url(fonts/SpaceGrotesk-SemiBold.ttf) format('truetype'); }
+  @page { size: A4; margin: 13mm 15mm 12mm; }
+  :root {
+    --ink: #161a22; --dim: #4b5563; --mute: #6b7280;
+    --accent: #3451d1; --rule: #d3d8e2;
+    --sans: 'IBM Plex Sans', sans-serif;
+    --disp: 'Space Grotesk', 'IBM Plex Sans', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; color: var(--ink); font-family: var(--sans); font-size: 10pt; line-height: 1.42;
+    font-variant-ligatures: none; hyphens: manual; }
+  @media screen { body { max-width: 180mm; margin: 12mm auto; padding: 0 6mm; } }
+  a { color: inherit; text-decoration: none; }
+  a.lien { color: var(--accent); white-space: nowrap; }
+  p, ul { margin: 0; }
+  header { padding-bottom: 9pt; border-bottom: 2pt solid var(--accent); margin-bottom: 2pt; }
+  h1 { font-family: var(--disp); font-weight: 600; font-size: 23pt; line-height: 1; letter-spacing: -0.01em; margin: 0 0 4pt; }
+  .titre { font-weight: 500; font-size: 10.6pt; color: var(--accent); margin-bottom: 5pt; }
+  .contact { font-size: 8.8pt; color: var(--dim); line-height: 1.5; }
+  .contact span { white-space: nowrap; }
+  .contact span + span::before { content: "·"; margin: 0 5pt; color: var(--mute); }
+  section { margin-top: 11pt; }
+  h2 { display: flex; align-items: center; gap: 7pt; margin: 0 0 5pt; font-family: var(--disp); font-weight: 600;
+    font-size: 9.4pt; letter-spacing: 0.09em; text-transform: uppercase; color: var(--accent); break-after: avoid; }
+  h2::after { content: ""; flex: 1; border-top: 1px solid var(--rule); }
+  dl.comp { display: grid; grid-template-columns: 112pt 1fr; column-gap: 10pt; row-gap: 2pt; margin: 0; }
+  dl.comp dt { font-weight: 600; }
+  dl.comp dd { margin: 0; }
+  .entree + .entree { margin-top: 6.5pt; }
+  .tete { display: grid; grid-template-columns: 1fr auto; column-gap: 12pt; align-items: baseline; break-after: avoid; }
+  .tete b { font-weight: 600; }
+  .org { font-weight: 500; }
+  .lieu { color: var(--dim); }
+  .date { font-family: var(--mono); font-size: 8.4pt; color: var(--dim); white-space: nowrap; }
+  .entree p { margin-top: 1.5pt; }
+  ul { padding-left: 11pt; margin-top: 2pt; }
+  li { padding-left: 1pt; break-inside: avoid; }
+  li + li { margin-top: 1.2pt; }
+  li::marker { color: var(--accent); font-size: 0.85em; }
+  .revue { color: var(--dim); font-style: italic; }
+  .court section { margin-top: 8pt; }
+  .court .entree + .entree { margin-top: 4.5pt; }
+  body.court { font-size: 9.3pt; line-height: 1.36; }
+  .court header { padding-bottom: 7pt; }
+  .court h1 { font-size: 21pt; }
+  .court h2 { margin-bottom: 3.5pt; }
+  .court li + li { margin-top: 0.6pt; }
+  @page { margin: 10mm 13mm 9mm; }
+</style>
+</head>
+<body class="court">
+
+<header>
+  <h1>Pierre Moreau</h1>
+  <div class="titre">ML Engineer · IA santé, LLM et speech-to-text · Docteur en informatique</div>
+  <div class="contact">
+    <span>Amiens · télétravail ou hybride</span> <span><a href="mailto:pierre.moreau.phd@gmail.com">pierre.moreau.phd@gmail.com</a></span> <span>06 11 80 58 32</span>
+  </div>
+  <div class="contact">
+    <span><a href="https://www.linkedin.com/in/pierre-moreau-phd">linkedin.com/in/pierre-moreau-phd</a></span> <span><a href="https://github.com/pierre-moreau-phd">github.com/pierre-moreau-phd</a></span> <span><a href="https://pierre-moreau-phd.github.io/CV/">pierre-moreau-phd.github.io/CV</a></span>
+  </div>
+</header>
+
+<section>
+  <h2>Profil</h2>
+  <p>ML Engineer et docteur en informatique, 7 ans d'IA appliquée à la santé, du modèle au produit déployé : LLM et speech-to-text (Whisper, RAG, fine-tuning), modèles prédictifs sur données hospitalières réelles, mise en production. Encadrement d'une équipe de 20 personnes chez Capgemini Engineering.</p>
+</section>
+
+<section>
+  <h2>Compétences</h2>
+  <dl class="comp">
+    <dt>Machine Learning</dt><dd>Python, SQL, PyTorch, scikit-learn, XGBoost, CatBoost, TabPFN, Hugging Face Transformers</dd>
+    <dt>LLM et IA générative</dt><dd>Fine-tuning (PEFT, LoRA), RAG (LangChain), agents (Claude, MCP), Whisper, OCR</dd>
+    <dt>MLOps et déploiement</dt><dd>MLflow, Docker, CI (GitHub Actions, GitLab CI), API REST, AWS (bases), Linux, pytest</dd>
+    <dt>Full-stack et mobile</dt><dd>TypeScript, Django, FastAPI, Next.js / React, Flutter, PostgreSQL</dd>
+    <dt>IA responsable</dt><dd>Explicabilité (SHAP, LIME), équité, calibration, RGPD et AI Act</dd>
+  </dl>
+</section>
+
+<section>
+  <h2>Expérience professionnelle</h2>
+  <div class="entree">
+    <div class="tete"><div><b>Post-doctorat, IA appliquée à la santé</b> · <span class="org">Université de Picardie Jules Verne</span> <span class="lieu">· Amiens</span></div><div class="date">sept. 2025 – présent</div></div>
+    <p>Projet RAUC avec le CHU Amiens-Picardie : responsable du volet IA « prévision et triage des patients ».</p>
+    <ul>
+      <li>Modèles de prédiction à la sortie des urgences (bloc en urgence, réhospitalisation à 30 jours) sur plus de 200 000 passages : constantes, biologie, prescriptions, textes libres.</li>
+      <li>Pipeline Python complet sur serveur hospitalier isolé (air-gapped) : 13 tables, contrôles anti-fuite, plus de 600 tests.</li>
+      <li>XGBoost, CatBoost, TabPFN, modèles de langue cliniques ; protocoles fixés avant les tests, intervalles de confiance, calibration, équité, conformal prediction.</li>
+    </ul>
+  </div>
+  <div class="entree">
+    <div class="tete"><div><b>Responsable IA et Data Science, santé</b> · <span class="org">Capgemini Engineering</span> <span class="lieu">· Paris</span></div><div class="date">mars 2024 – mai 2025</div></div>
+    <ul>
+      <li>Encadrement d'une équipe de 20 personnes (chercheurs IA, data scientists, cliniciens).</li>
+      <li>Assistant médical : dictée transcrite par Whisper (fine-tuné), puis documents cliniques générés par un LLM (PEFT).</li>
+      <li>Pipeline RAG multimodal (LangChain), OCR d'analyses sanguines, segmentation du placenta (UNetR, SwinUNet).</li>
+    </ul>
+  </div>
+  <div class="entree">
+    <div class="tete"><div><b>Doctorat en IA (R&amp;D), puis ATER</b> · <span class="org">Université de Picardie Jules Verne</span> <span class="lieu">· Amiens</span></div><div class="date">sept. 2019 – août 2023</div></div>
+    <ul>
+      <li>Analyse du mouvement humain avec le CHU d'Amiens : base de mouvements, deep learning (LSTM, CNN), sélection de features.</li>
+    </ul>
+  </div>
+  <div class="entree">
+    <div class="tete"><div><b>Développeur (alternance puis CDI)</b> · <span class="org">LV Informatique</span> <span class="lieu">· Amiens</span></div><div class="date">sept. 2017 – sept. 2019</div></div>
+    <ul>
+      <li>ERP sur mesure (WinDev), bases SQL, support client.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Projets</h2>
+  <div class="entree">
+    <div class="tete"><div><b>ReapIt, application de musculation</b> · <span class="org">produit personnel</span></div><div class="date">2025 – présent</div></div>
+    <p>Application Flutter publiée sur Google Play : 100 % locale, achat Premium intégré, plus de 3 500 tests automatisés.</p>
+  </div>
+  <div class="entree">
+    <div class="tete"><div><b>Medic, ordonnances générées par un agent IA</b> · <span class="org">preuve de concept</span></div><div class="date">2026</div></div>
+    <p>Agent Claude qui pilote un serveur d'outils MCP pour rédiger des ordonnances depuis une dictée vocale ; Next.js, TypeScript.</p>
+  </div>
+  <div class="entree">
+    <div class="tete"><div><b>Jeux appris par l'IA</b> · <span class="org">open source, Python</span></div><div class="date">2024 – 2025</div></div>
+    <p>Neuro-évolution (NEAT) et apprentissage par renforcement (PPO, DQN, self-play), code sur GitHub.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Formation</h2>
+  <div class="entree">
+    <div class="tete"><div><b>Doctorat en informatique, intelligence artificielle</b> · <span class="org">Université de Picardie Jules Verne</span></div><div class="date">2019 – 2023</div></div>
+  </div>
+  <div class="entree">
+    <div class="tete"><div><b>Master et Licence MIAGE</b> (informatique de gestion) · <span class="org">Université de Picardie Jules Verne</span></div><div class="date">2014 – 2019</div></div>
+  </div>
+</section>
+
+<section>
+  <h2>Publications</h2>
+  <p>Two-branch neural network using two data types for human activity recognition · <span class="revue">IEEE Sensors Journal, 2023, et deux articles de conférence (ICSC 2021, CoDIT 2020)</span></p>
+</section>
+
+<section>
+  <h2>Langues et certifications</h2>
+  <p>Français (langue maternelle) · Anglais (B2) · DeepLearning.AI : Generative AI with LLMs (2024), Multimodal Search and RAG (2025)</p>
+</section>
+
+</body>
+</html>
