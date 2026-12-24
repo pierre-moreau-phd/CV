@@ -141,7 +141,7 @@ const CONTENT = {
     ],
     ui: {
       skip: "Skip to content", lang: "Language", cv: "Resume (PDF)", cvHref: "Pierre_Moreau_CV_EN.pdf",
-      cvLong: "Full resume (PDF, 2 pages)", cvCourt: "One-page resume (PDF)", cvCourtHref: "Pierre_Moreau_CV_EN_1page.pdf", contact: "Get in touch", now: "Currently", top: "Back to top",
+      cvLong: "Full resume (PDF, 2 pages)", cvCourt: "One-page resume (PDF)", cvCourtHref: "Pierre_Moreau_CV_EN_1page.pdf", cvMenuLong: "Full, 2 pages", cvMenuCourt: "One page", contact: "Get in touch", now: "Currently", top: "Back to top",
     },
     hero: {
       title: ["PhD in computer science", "ML Engineer in healthcare AI"],
@@ -214,7 +214,7 @@ const CONTENT = {
     ],
     ui: {
       skip: "Aller au contenu", lang: "Langue", cv: "CV (PDF)", cvHref: "Pierre_Moreau_CV_FR.pdf",
-      cvLong: "CV complet (PDF, 2 pages)", cvCourt: "CV court (PDF, 1 page)", cvCourtHref: "Pierre_Moreau_CV_FR_1page.pdf", contact: "Me contacter", now: "En ce moment", top: "Haut de page",
+      cvLong: "CV complet (PDF, 2 pages)", cvCourt: "CV court (PDF, 1 page)", cvCourtHref: "Pierre_Moreau_CV_FR_1page.pdf", cvMenuLong: "Complet, 2 pages", cvMenuCourt: "Court, 1 page", contact: "Me contacter", now: "En ce moment", top: "Haut de page",
     },
     hero: {
       title: ["Docteur en informatique", "ML Engineer en IA santé"],
@@ -390,7 +390,13 @@ function header(lang, t) {
         <a href="index-fr.html" hreflang="fr" lang="fr" title="Français"${lang === "fr" ? ' aria-current="page"' : ""}>FR</a>
         <a href="index.html" hreflang="en" lang="en" title="English"${lang === "en" ? ' aria-current="page"' : ""}>EN</a>
       </div>
-      <a class="btn btn-small" href="${esc(t.ui.cvHref)}" download>${esc(t.ui.cv)}</a>
+      <details class="cv-menu">
+        <summary class="btn btn-small">${esc(t.ui.cv)}</summary>
+        <div class="cv-menu-list">
+          <a href="${esc(t.ui.cvHref)}" download>${esc(t.ui.cvMenuLong)}</a>
+          <a href="${esc(t.ui.cvCourtHref)}" download>${esc(t.ui.cvMenuCourt)}</a>
+        </div>
+      </details>
     </div>
   </nav>
 </header>`;

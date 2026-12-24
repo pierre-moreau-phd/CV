@@ -197,4 +197,20 @@
       }
     });
   })();
+
+  // Menu « CV (PDF) » de la barre : se ferme au clic ailleurs, après un choix ou avec Échap.
+  (function () {
+    var menus = document.querySelectorAll("details.cv-menu");
+    if (!menus.length) return;
+    function fermer(sauf) { menus.forEach(function (d) { if (d !== sauf) d.removeAttribute("open"); }); }
+    document.addEventListener("click", function (e) {
+      var d = e.target.closest && e.target.closest("details.cv-menu");
+      fermer(d);
+      if (d && e.target.closest(".cv-menu-list a")) setTimeout(function () { d.removeAttribute("open"); }, 0);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape") return;
+      menus.forEach(function (d) { if (d.open) { d.removeAttribute("open"); d.querySelector("summary").focus(); } });
+    });
+  })();
 })();
