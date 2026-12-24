@@ -84,8 +84,6 @@ a:hover { text-decoration-color: currentColor; }
 .hero-title { margin-top: 22px; color: var(--accent-tx); font-family: var(--disp); font-weight: 500; font-size: clamp(1.25rem, 2.2vw, 1.6rem); line-height: 1.3; }
 .hero-lede { margin-top: 22px; max-width: 62ch; color: var(--tx-dim); font-size: 1.06rem; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
-.lien-court { align-self: center; color: var(--tx-dim); font-size: .92rem; text-decoration: underline; text-underline-offset: 3px; }
-.lien-court:hover { color: var(--accent-tx); }
 .hero-place { margin-top: 20px; color: var(--tx-mute); font-size: .93rem; }
 
 .hero-side { display: flex; flex-direction: column; gap: 34px; }

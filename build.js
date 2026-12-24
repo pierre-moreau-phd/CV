@@ -141,7 +141,7 @@ const CONTENT = {
     ],
     ui: {
       skip: "Skip to content", lang: "Language", cv: "Resume (PDF)", cvHref: "Pierre_Moreau_CV_EN.pdf",
-      cvLong: "Download my resume (PDF)", cvCourt: "One-page version (PDF)", cvCourtHref: "Pierre_Moreau_CV_EN_1page.pdf", contact: "Get in touch", now: "Currently", top: "Back to top",
+      cvLong: "Full resume (PDF, 2 pages)", cvCourt: "One-page resume (PDF)", cvCourtHref: "Pierre_Moreau_CV_EN_1page.pdf", contact: "Get in touch", now: "Currently", top: "Back to top",
     },
     hero: {
       title: ["PhD in computer science", "ML Engineer in healthcare AI"],
@@ -214,7 +214,7 @@ const CONTENT = {
     ],
     ui: {
       skip: "Aller au contenu", lang: "Langue", cv: "CV (PDF)", cvHref: "Pierre_Moreau_CV_FR.pdf",
-      cvLong: "Télécharger mon CV (PDF)", cvCourt: "Version une page (PDF)", cvCourtHref: "Pierre_Moreau_CV_FR_1page.pdf", contact: "Me contacter", now: "En ce moment", top: "Haut de page",
+      cvLong: "CV complet (PDF, 2 pages)", cvCourt: "CV court (PDF, 1 page)", cvCourtHref: "Pierre_Moreau_CV_FR_1page.pdf", contact: "Me contacter", now: "En ce moment", top: "Haut de page",
     },
     hero: {
       title: ["Docteur en informatique", "ML Engineer en IA santé"],
@@ -406,7 +406,7 @@ function hero(lang, t) {
     <div class="hero-actions">
       <a class="btn btn-primary" href="#contact">${esc(t.ui.contact)}</a>
       <a class="btn" href="${esc(t.ui.cvHref)}" download>${esc(t.ui.cvLong)}</a>
-      <a class="lien-court" href="${esc(t.ui.cvCourtHref)}" download>${esc(t.ui.cvCourt)}</a>
+      <a class="btn" href="${esc(t.ui.cvCourtHref)}" download>${esc(t.ui.cvCourt)}</a>
     </div>
     <p class="hero-place">${esc(h.place)}</p>
   </div>
